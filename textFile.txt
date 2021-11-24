@@ -1,1 +1,8 @@
-This text has a t   ab in it.
+Hello world. This file has all the valid special characters for midterm 2.
+    What a beautiful day it is! How's life?
+My friend told me earlier: "Life is not worth $100, it's priceless."
+My email is zzz@zzzz.zzz
+let's do some math... 5 + 5 - 3 * 2 = ?
+(shhh, did you know that % is the mod symbol?)
+The # sign is cool.
+i_hate_snake_case cause camelCaseIsSoCoolAndSoFastToTypeOut

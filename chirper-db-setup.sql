@@ -1,0 +1,31 @@
+-- This file contains all database instructions
+-- Generates: database, database tables, master login user account
+
+
+-- create and use the database
+CREATE DATABASE chirper_db;
+USE chirper_db;
+
+-- create the user credentials table
+CREATE TABLE credentials(
+    email VARCHAR(64) PRIMARY KEY,
+    password VARCHAR(128) NOT NULL,
+    salt_a INT NOT NULL,
+    salt_b INT NOT NULL
+);
+
+-- create the file_data table
+CREATE TABLE file_data(
+    email VARCHAR(64) NOT NULL,
+    file_name VARCHAR(64) NOT NULL,
+    content VARCHAR(65365) NOT NULL,
+    CONSTRAINT `fk_email`
+        FOREIGN KEY (email) REFERENCES credentials (email)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT
+);
+
+-- create master login user and grant all permissions
+CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';
+GRANT ALL ON chirper_db.credentials TO 'admin'@'localhost';
+GRANT ALL ON chirper_db.file_data TO 'admin'@'localhost';
