@@ -34,15 +34,17 @@
 
 1. Run XAMPP as an administrator.
 
-2. In the control panel, click on the `Shell` button to open the MySQL shell.
+2. Clone this repository into the `xampp\htdocs` folder.
 
-3. Log into the MySQL shell by entering the following commands:
+3. In the control panel, click on the `Shell` button to open the MySQL shell.
+
+4. Log into the MySQL shell by entering the following commands:
 
 ```
 mysql -u root –p
 `enter`
 ```
 
-4. Run each command in the [Chirper Database Setup file](chirper-db-setup.sql), then exit the terminal by typing in `exit`.
+5. Run each command in the [Chirper Database Setup file](chirper-db-setup.sql), then exit the terminal by typing in `exit`.
 
-5. In a browser, open [this link](http://localhost/chirper/login.php) to access the application on localhost.
+6. In a browser, open [this link](http://localhost/chirper/login.php) to access the application on localhost.
