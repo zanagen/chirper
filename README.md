@@ -47,4 +47,4 @@ mysql -u root –p
 
 5. Run each command in the [Chirper Database Setup file](chirper-db-setup.sql), then exit the terminal by typing in `exit`.
 
-6. In a browser, open [this link](http://localhost/chirper/login.php) to access the application on localhost.
+6. In a browser, open [this link](http://localhost/chirper/chirper/login.php) to access the application on localhost.

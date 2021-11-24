@@ -1,5 +1,5 @@
 <?php
-    // http://localhost/chirper/signup.php
+    // http://localhost/chirper/chirper/signup.php
 
     // connect to the database using master account
     require_once "master-login.php";

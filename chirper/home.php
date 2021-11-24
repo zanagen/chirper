@@ -1,5 +1,5 @@
 <?php
-    // http://localhost/chirper/home.php
+    // http://localhost/chirper/chirper/home.php
 
     // login to database using master account that was given privileges
     require_once'master-login.php';
