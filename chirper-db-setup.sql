@@ -1,6 +1,9 @@
 -- This file contains all database instructions
 -- Generates: database, database tables, master login user account
 
+-- mysql -u root –p
+-- `enter`
+
 
 -- create and use the database
 CREATE DATABASE chirper_db;
@@ -9,7 +12,7 @@ USE chirper_db;
 -- create the user credentials table
 CREATE TABLE credentials(
     email VARCHAR(64) PRIMARY KEY,
-    password VARCHAR(128) NOT NULL,
+    password CHAR(32) NOT NULL,
     salt_a INT NOT NULL,
     salt_b INT NOT NULL
 );
