@@ -108,6 +108,10 @@
                 }
             }
 
+            // checks if screen name is valid
+            //      must be longer than 5 characters long
+            //      no spaces
+            //      only upper / lower case letters, numbers, underscore, and dash allowed
             function validateScreenname(field)
             {
                 if ( field == "" )
@@ -169,7 +173,7 @@
             </br>
             Screen Name: <input required type="text" name="screenname" maxlength="64">
             </br>
-            Image Icon: <input type="file" name="userimage" accept="image/*">
+            Image Icon: <input required type="file" name="userimage" accept="image/*" width="100" height="100">
             </br>
             Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
             </br>
@@ -202,26 +206,79 @@
                     $valid_password = validatePassword($password);
                     if ( strcmp($valid_password, "") == 0)
                     {
-
-
+                        // if screenname is set
                         if (isset($_POST["screenname"]) && $_POST["screenname"] != "")
                         {
                             $screenname = sanitize($conn, "screenname");
+                            
+                            // if screenname is valid
                             $valid_screenname = validateScreenname($screenname);
+                            if ( strcmp($valid_screenname, "") == 0)
+                            {
+                                // if image is set
+                                if (file_exists($_FILES["userimage"]["tmp_name"]))
+                                {
+                                    $valid_image = uploadImage();
+
+                                    // if validating and uploading image was successful
+                                    if ( strcmp($valid_image, "") == 0 )
+                                    {
+                                        // if bio is set
+                                        if (isset($_POST["bio"]) && $_POST["bio"] != "")
+                                        {
+                                            $bio = sanitize($conn, "bio");
+
+                                            // if bio is valid
+                                            $valid_bio = validate_bio_contents($bio);
+                                            if ( strcmp($valid_bio, "") == 0 )
+                                            {
+                                                // pass everything into database
+
+                                                // create salts and hash the password to be stored
+                                                $salt_a = rand(1, 10000);
+                                                $salt_b = rand(1, 10000);
+                                                $hash = hash("ripemd128", "$salt_a$password$salt_b");
+
+                                                // insert user credentials to the database
+                                                insert_to_credentials_table($conn, $email, $hash, $salt_a, $salt_b, $screenname, $_FILES["userimage"]["name"], $bio);
+
+
+
+
+
+
+
+
+                                            }
+                                            else
+                                            {
+                                                input_error($valid_bio);
+                                            }
+                                        }
+                                        else
+                                        {
+                                            input_error("No bio. (signup)");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        input_error($valid_image);
+                                    }
+                                }
+                                else
+                                {
+                                    input_error("No image. (signup)");
+                                }
+                            }
+                            else
+                            {
+                                input_error($valid_screenname);
+                            }
                         }
-
-
-
-
-
-
-                        // create salts and hash the password to be stored
-                        $salt_a = rand(1, 10000);
-                        $salt_b = rand(1, 10000);
-                        $hash = hash("ripemd128", "$salt_a$password$salt_b");
-
-                        // insert user credentials to the database
-                        insert_to_credentials_table($conn, $email, $hash, $salt_a, $salt_b);
+                        else 
+                        {
+                            input_error("No screen name. (signup)");
+                        }
                     }
                     else
                     {
@@ -245,7 +302,7 @@
     }
 
     // insert into credentials table
-    function insert_to_credentials_table($conn, $email, $password_hash, $salt_a, $salt_b)
+    function insert_to_credentials_table($conn, $email, $password_hash, $salt_a, $salt_b, $screenname, $image_name, $bio)
     {
         // check if user credentials already exist
         $stmt = $conn->prepare("SELECT email FROM credentials WHERE email = ?");
@@ -262,8 +319,13 @@
         else
         {
             // add new user data
-            $stmt = $conn->prepare("INSERT INTO credentials VALUES(?, ?, ?, ?)");
-            $stmt->bind_param("ssii", $email, $password_hash, $salt_a, $salt_b);
+            // email, password hash, salt1, salt2, screen name, image path, bio
+
+            // path to image
+            $image_path = "uploads/" . $image_name;
+
+            $stmt = $conn->prepare("INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssiisss", $email, $password_hash, $salt_a, $salt_b, $screenname, $image_path, $bio);
             $stmt->execute();
 
             if ($stmt == FALSE) 
@@ -361,9 +423,108 @@
         {
             return "Invalid screen name: no screen name was entered. (signup)";
         }
+        else if (strlen($screenname) < 5)
+        {
+            return "Invalid screen name: screen name must be 5+ characters long. (signup)";
+        }
+        else if (preg_match('/\s/', $screenname))
+        {
+            return "Invalid screen name: no spaces allowed. (signup)";
+        }
+        else if (!preg_match("/^[-A-Za-z0-9_]*$/", $screenname))
+        {
+            return "Invalid screen name: only letters, numbers, underscores, and dashes are allowed. (signup)";
+        }
         else
         {
             return "";
         }
+    }
+
+    // validate image
+    // reference: https://www.w3schools.com/php/php_file_upload.asp
+    // can also do similarly to Fabio's Lecture 5 slides
+    function uploadImage()
+    {
+        $err_msg = "";
+
+        $target_dir = "uploads/";
+        $target_file = $target_dir . basename($_FILES["userimage"]["name"]);
+        $uploadOk = 1;
+        $imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
+
+        // Check if image file is a actual image or fake image
+        if(isset($_POST["submit"])) 
+        {
+            $check = getimagesize($_FILES["userimage"]["tmp_name"]);
+            if($check !== false) 
+            {
+                echo "File is an image - " . $check["mime"] . ".";
+                $uploadOk = 1;
+            } 
+            else 
+            {
+                $err_msg .= "File is not an image. ";
+                $uploadOk = 0;
+            }
+        }
+
+        // Check if file already exists
+        if (file_exists($target_file)) 
+        {
+            $err_msg .= "Sorry, file already exists. ";
+            $uploadOk = 0;
+        }
+
+        // Check file size
+        if ($_FILES["userimage"]["size"] > 50000) 
+        {
+            $err_msg .= "Sorry, your file is too large. ";
+            $uploadOk = 0;
+        }
+
+        // Allow certain file formats
+        if($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg" && $imageFileType != "gif" ) 
+        {
+            $err_msg .= "Sorry, only JPG, JPEG, PNG & GIF files are allowed. ";
+            $uploadOk = 0;
+        }
+
+        // Check if $uploadOk is set to 0 by an error
+        if ($uploadOk == 0) 
+        {
+            $err_msg .= "Sorry, your file was not uploaded. ";
+        } 
+        else // if everything is ok, try to upload file
+        {
+            if (move_uploaded_file($_FILES["userimage"]["tmp_name"], $target_file)) 
+            {
+                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.";
+            } 
+            else 
+            {
+                $err_msg .= "Sorry, there was an error uploading your file. ";
+            }
+        }
+
+        if ($err_msg == "")
+        {
+            return "";
+        }
+        else
+        {
+            return $err_msg . " (signup)";
+        }
+    }
+
+    // validate bio contents
+    // allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$"#%():+='
+    function validate_bio_contents($bio)
+    {
+        if (preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", $bio) && strlen($bio) != 0)
+        {
+            return "";
+        }
+        return "Invalid bio: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
     }
 ?>
