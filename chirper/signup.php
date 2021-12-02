@@ -22,6 +22,7 @@
                 // gather error messages
                 fail = validateEmail(form.email.value)
                 fail += validatePassword(form.password.value)
+                fail += validateScreenname(form.screenname.value)
 
                 // if no errors
                 if (fail == "")
@@ -106,6 +107,31 @@
                     return ""
                 }
             }
+
+            function validateScreenname(field)
+            {
+                if ( field == "" )
+                {
+                    return "No screen name was entered. "
+                }
+                else if ( field.length < 5 )
+                {
+                    return "Screen names must be at least 5 characters long. "
+                }
+                else if ( /\s/.test(field) )
+                {
+                    // if password contains any whitespace
+                    return "Screen name must not contain spaces. "
+                }
+                else if ( /[^a-zA-Z0-9_-]/.test(field) )
+                {
+                    return "Only the following characters are allowed for screen names: a-z, A-Z, 0-9, -, and _. "
+                }
+                else
+                {
+                    return ""
+                }
+            }
         </script>
     </body>
     _END;
@@ -136,10 +162,16 @@
         <!-- onsubmit="return validate(this)" - calls JavaScript function -->
         <!-- checks if form's user input is valid or not -->
         <form method="post" action="signup.php" onsubmit="return validate(this)" enctype="multipart/form-data">
+            <input type="hidden" name="signup" value="signup">    
             Email: <input required type="email" name="email" maxlength="64">
             </br>
-            <input type="hidden" name="signup" value="signup">
             Password: <input required type="password" name="password" maxlength="64">
+            </br>
+            Screen Name: <input required type="text" name="screenname" maxlength="64">
+            </br>
+            Image Icon: <input type="file" name="userimage" accept="image/*">
+            </br>
+            Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
             </br>
             <input type="submit" value="Submit">
         </form>
@@ -170,6 +202,19 @@
                     $valid_password = validatePassword($password);
                     if ( strcmp($valid_password, "") == 0)
                     {
+
+
+                        if (isset($_POST["screenname"]) && $_POST["screenname"] != "")
+                        {
+                            $screenname = sanitize($conn, "screenname");
+                            $valid_screenname = validateScreenname($screenname);
+                        }
+
+
+
+
+
+
                         // create salts and hash the password to be stored
                         $salt_a = rand(1, 10000);
                         $salt_b = rand(1, 10000);
@@ -302,6 +347,19 @@
         else if ( !filter_var($email, FILTER_VALIDATE_EMAIL) )
         {
             return "Invalid email address: invalid format. (signup)";
+        }
+        else
+        {
+            return "";
+        }
+    }
+
+    // validate screen name
+    function validateScreenname($screenname)
+    {
+        if (strlen($screenname) == 0)
+        {
+            return "Invalid screen name: no screen name was entered. (signup)";
         }
         else
         {

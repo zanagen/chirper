@@ -10,11 +10,14 @@ CREATE DATABASE chirper_db;
 USE chirper_db;
 
 -- create the user credentials table
+-- email, hashed password, salt1, salt2, screenname, image reference (IDK HOW TO DO THIS YET), bio
 CREATE TABLE credentials(
     email VARCHAR(64) PRIMARY KEY,
     password CHAR(32) NOT NULL,
     salt_a INT NOT NULL,
-    salt_b INT NOT NULL
+    salt_b INT NOT NULL,
+    screenname VARCHAR(64),
+    bio VARCHAR(128)
 );
 
 -- create the file_data table
