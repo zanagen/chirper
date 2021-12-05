@@ -6,7 +6,7 @@
 
     // login to database using master account that was given privileges
     $conn = new mysqli($hn, $un, $pw, $db);
-    if ($conn->connect_error) die(mysql_connection_error("Couldn't connect to the database; please try again later. (home)"));
+    if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (home)"));
 
     
 
@@ -221,7 +221,7 @@
 
         // TODO: try not hardcoding this...
         $conn = new mysqli("localhost", 'admin', 'admin', 'chirper_db');
-        if ($conn->connect_error) die(mysql_connection_error("Couldn't connect to the database; please try again later. (home)"));
+        if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (home)"));
         
         // insert data into table in database using placeholders
         $stmt = $conn->prepare('INSERT INTO file_data VALUES(?, ?, ?);');
@@ -236,7 +236,7 @@
         }
         else
         {
-            echo mysql_connection_error("Couldn't insert into the database; please try again later. (home)");
+            echo mysql_error("Couldn't insert into the database; please try again later. (home)");
         }
         $stmt->close();
     }
@@ -271,12 +271,6 @@
         session_destroy();
     }
 
-    // database error
-    function mysql_connection_error($msg)
-    {
-        echo "<br>Database connection error: " . $msg . "<br>";
-    }
-
     // sanitizes name and contents
     function get_post($conn, $var)
     {
@@ -303,12 +297,6 @@
             return true;
         }
         return false;
-    }
-
-    // user input error
-    function input_error($msg)
-    {
-        echo "<br>User input error: " . $msg . "<br>";
     }
 
     // time

@@ -231,7 +231,7 @@
                                             $bio = sanitize($conn, "bio");
 
                                             // if bio is valid
-                                            $valid_bio = validate_bio_contents($bio);
+                                            $valid_bio = validate_text($bio);
                                             if ( strcmp($valid_bio, "") == 0 )
                                             {
                                                 // pass everything into database
@@ -346,78 +346,6 @@
     }
 
     // HELPER METHODS
-    
-    // sanitize user input
-    function sanitize($conn, $var)
-    {
-        $sanitized = $conn->real_escape_string($_POST[$var]);
-        $sanitized = stripslashes($sanitized);
-        $sanitized = strip_tags($sanitized);
-        $sanitized = htmlentities($sanitized);
-        return $sanitized;
-    }
-
-    // user input error
-    function input_error($msg)
-    {
-        echo "<br>User input error: " . $msg . "<br>";
-    }
-
-    // database error
-    function mysql_error($msg)
-    {
-        echo "<br>Database error: " . $msg . "<br>";
-    }
-
-    // validate password
-    function validatePassword($password)
-    {
-        if (strlen($password) == 0)
-        {
-            return "Invalid password: no password was entered. (signup)";
-        }
-        else if (preg_match('/\s/', $password))
-        {
-            return "Invalid password: no spaces allowed. (signup)";
-        }
-        else if (strlen($password) < 5)
-        {
-            return "Invalid password: pasword must be 5+ characters long. (signup)";
-        }
-        else if (preg_match("/^[a-z]*$/", $password))
-        {
-            return "Invalid password: password must contain a lowercase letter. (signup)";
-        }
-        else if (preg_match("/^[A-Z]*$/", $password))
-        {
-            return "Invalid password: password must contain an uppercase letter. (signup)";
-        }
-        else if (preg_match("/^[0-9]*$/", $password))
-        {
-            return "Invalid password: password must contain a number. (signup)";
-        }
-        else
-        {
-            return "";
-        }
-    }
-
-    // validate email
-    function validateEmail($email)
-    {
-        if (strlen($email) == 0)
-        {
-            return "Invalid email address: no email was entered. (signup)";
-        }
-        else if ( !filter_var($email, FILTER_VALIDATE_EMAIL) )
-        {
-            return "Invalid email address: invalid format. (signup)";
-        }
-        else
-        {
-            return "";
-        }
-    }
 
     // validate screen name
     function validateScreenname($screenname)
@@ -444,90 +372,5 @@
         }
     }
 
-    // validate image
-    // reference: https://www.w3schools.com/php/php_file_upload.asp
-    // can also do similarly to Fabio's Lecture 5 slides
-    function uploadImage()
-    {
-        $err_msg = "";
-
-        $target_dir = "uploads/";
-        $target_file = $target_dir . basename($_FILES["userimage"]["name"]);
-        $uploadOk = 1;
-        $imageFileType = strtolower(pathinfo($target_file,PATHINFO_EXTENSION));
-
-        // Check if image file is a actual image or fake image
-        if(isset($_POST["submit"])) 
-        {
-            $check = getimagesize($_FILES["userimage"]["tmp_name"]);
-            if($check !== false) 
-            {
-                echo "File is an image - " . $check["mime"] . ".";
-                $uploadOk = 1;
-            } 
-            else 
-            {
-                $err_msg .= "File is not an image. ";
-                $uploadOk = 0;
-            }
-        }
-
-        // Check if file already exists
-        if (file_exists($target_file)) 
-        {
-            $err_msg .= "Sorry, file already exists. ";
-            $uploadOk = 0;
-        }
-
-        // Check file size
-        if ($_FILES["userimage"]["size"] > 50000) 
-        {
-            $err_msg .= "Sorry, your file is too large. ";
-            $uploadOk = 0;
-        }
-
-        // Allow certain file formats
-        if($imageFileType != "jpg" && $imageFileType != "png" && $imageFileType != "jpeg" && $imageFileType != "gif" ) 
-        {
-            $err_msg .= "Sorry, only JPG, JPEG, PNG & GIF files are allowed. ";
-            $uploadOk = 0;
-        }
-
-        // Check if $uploadOk is set to 0 by an error
-        if ($uploadOk == 0) 
-        {
-            $err_msg .= "Sorry, your file was not uploaded. ";
-        } 
-        else // if everything is ok, try to upload file
-        {
-            if (move_uploaded_file($_FILES["userimage"]["tmp_name"], $target_file)) 
-            {
-                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.";
-            } 
-            else 
-            {
-                $err_msg .= "Sorry, there was an error uploading your file. ";
-            }
-        }
-
-        if ($err_msg == "")
-        {
-            return "";
-        }
-        else
-        {
-            return $err_msg . " (signup)";
-        }
-    }
-
-    // validate bio contents
-    // allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$"#%():+='
-    function validate_bio_contents($bio)
-    {
-        if (preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", $bio) && strlen($bio) != 0)
-        {
-            return "";
-        }
-        return "Invalid bio: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
-    }
+    
 ?>
