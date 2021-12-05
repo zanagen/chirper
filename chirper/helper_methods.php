@@ -1,6 +1,21 @@
 <?php
+    //------------------------------------------------------------------
+    // Helper Method File
+    //
+    // Many of these files are used within multiple files 
+    // and are here for convenience.
+    //------------------------------------------------------------------
 
-    // displays top navigation bar
+    //------------------------------------------------------------------
+    // Page Elements
+    // This section includes functions that create parts of our webpage
+    //------------------------------------------------------------------
+
+    //---------------------------------
+    // Top Navigation Bar Display
+    // Used on every logged-in page
+    //---------------------------------
+
     function top_bar()
     {
         echo<<<_END
@@ -14,7 +29,30 @@
         _END;
     }
 
-    // sanitize user input
+    //---------------------------------
+    // Displays the form that allows the user to logout
+    // Used on every logged-in page
+    //---------------------------------
+
+    function logout_form()
+    {
+        // displays logout submit button
+        echo<<<_END
+        <form method="post" action="login.php" enctype="multipart/form-data">
+            <input type="hidden" name="logout" value="logout">
+            <input type="submit" value="Logout">
+        </form>
+        _END;
+    }
+
+    //------------------------------------------------------------------
+    // Sanitizing
+    //------------------------------------------------------------------
+
+    //---------------------------------
+    // Sanitize user input
+    //---------------------------------
+
     function sanitize($conn, $var)
     {
         $sanitized = $conn->real_escape_string($_POST[$var]);
@@ -23,20 +61,15 @@
         $sanitized = htmlentities($sanitized);
         return $sanitized;
     }
+    
+    //------------------------------------------------------------------
+    // Validation
+    //------------------------------------------------------------------
 
-    // database error
-    function mysql_error($msg)
-    {
-        echo "<br>Database error: " . $msg . "<br>";
-    }
+    //---------------------------------
+    // Validate password
+    //---------------------------------
 
-    // user input error
-    function input_error($msg)
-    {
-        echo "<br>User input error: " . $msg . "<br>";
-    }
-
-    // validate password
     function validatePassword($password)
     {
         if (strlen($password) == 0)
@@ -69,7 +102,10 @@
         }
     }
 
-    // validate email
+    //---------------------------------
+    // Validate email
+    //---------------------------------
+
     function validateEmail($email)
     {
         if (strlen($email) == 0)
@@ -86,9 +122,12 @@
         }
     }
 
-    // validate image
+    //---------------------------------
+    // Validate image
     // reference: https://www.w3schools.com/php/php_file_upload.asp
     // can also do similarly to Fabio's Lecture 5 slides
+    //---------------------------------
+
     function uploadImage()
     {
         $err_msg = "";
@@ -162,27 +201,40 @@
         }
     }
 
-    // validate bio contents
+    //---------------------------------
+    // validate user-input text text
     // allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$"#%():+='
+    //---------------------------------
+
     function validate_text($input)
     {
         if (preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", $input) && strlen($input) != 0)
         {
             return "";
         }
-        return "Invalid bio: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
+        return "Invalid text: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
+    }
+    
+    //------------------------------------------------------------------
+    // Errors
+    //------------------------------------------------------------------
+
+    //---------------------------------
+    // Database error
+    //---------------------------------
+    
+    function mysql_error($msg)
+    {
+        echo "<br>Database error: " . $msg . "<br>";
     }
 
-    // displays logout html form
-    function logout_form()
+    //---------------------------------
+    // User input error
+    //---------------------------------
+
+    function input_error($msg)
     {
-        // displays logout submit button
-        echo<<<_END
-        <form method="post" action="login.php" enctype="multipart/form-data">
-            <input type="hidden" name="logout" value="logout">
-            <input type="submit" value="Logout">
-        </form>
-        _END;
+        echo "<br>User input error: " . $msg . "<br>";
     }
 
 ?>
