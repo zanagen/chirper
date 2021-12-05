@@ -40,6 +40,7 @@ CREATE TABLE post(
     post_timestamp TIMESTAMP NOT NULL,
     post_image_path VARCHAR(128) NOT NULL,
     post_description VARCHAR(256) NOT NULL,
+    PRIMARY KEY (email, post_timestamp),
     CONSTRAINT `fk_email_two`
         FOREIGN KEY (email) REFERENCES credentials (email)
         ON DELETE CASCADE
