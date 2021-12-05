@@ -10,6 +10,13 @@
     <head><title>Chirper Home</title></head>
     _END;
 
+    echo<<<_END
+    <div className="topbar">
+        <a href='home.php'><h2>Chirper</h2></a>
+        <>
+    </div>
+    _END;
+
     // start session
     session_start();
     if (isset($_POST["logout"])) // if loging out
