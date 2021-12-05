@@ -1,8 +1,10 @@
 <?php
     // http://localhost/chirper/chirper/signup.php
 
-    // connect to the database using master account
     require_once "master-login.php";
+    require_once "helper_methods.php";
+
+    // connect to the database using master account
     $conn = new mysqli($hn, $un, $pw, $db);
     if ($conn->connect_error) die("Couldn't connect to the database; please try again later. (signup)");
 
