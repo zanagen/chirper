@@ -1,6 +1,6 @@
 <?php
     // http://localhost/chirper/chirper/profile.php
-    // http://localhost/chirper/chirper/[EMAIL].php
+    // http://localhost/chirper/chirper/[UNIQUE ID].php
 
     // login to database using master account that was given privileges
     require_once'master-login.php';

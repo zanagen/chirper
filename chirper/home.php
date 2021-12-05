@@ -6,16 +6,24 @@
     $conn = new mysqli($hn, $un, $pw, $db);
     if ($conn->connect_error) die(mysql_connection_error("Couldn't connect to the database; please try again later. (home)"));
 
+    require_once'helper_methods.php';
+
     echo<<<_END
     <head><title>Chirper Home</title></head>
     _END;
 
-    echo<<<_END
-    <div className="topbar">
-        <a href='home.php'><h2>Chirper</h2></a>
-        <>
-    </div>
-    _END;
+    top_bar();
+
+    // echo<<<_END
+    // <div className="topbar" style="font-weight: bold; font-size: 30px;">
+    //     <a href='home.php'>Chirper</a>
+    //     <div style="float:right">
+    //         <a href='settings.php' style="margin:20px;">Settings</a>
+    //         <a href='profile.php'>Profile</a>
+    //     </div>
+        
+    // </div>
+    // _END;
 
     // start session
     session_start();
