@@ -18,7 +18,8 @@ CREATE TABLE credentials(
     salt_b INT NOT NULL,
     screenname VARCHAR(64) NOT NULL,
     image_path VARCHAR(128) NOT NULL,
-    bio VARCHAR(128) NOT NULL
+    bio VARCHAR(128) NOT NULL,
+    unique_id VARCHAR(16) NOT NULL
 );
 
 -- create the file_data table

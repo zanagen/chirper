@@ -323,9 +323,10 @@
 
             // path to image
             $image_path = "uploads/" . $image_name;
+            $unique_id = uniqid();
 
-            $stmt = $conn->prepare("INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?)");
-            $stmt->bind_param("ssiisss", $email, $password_hash, $salt_a, $salt_b, $screenname, $image_path, $bio);
+            $stmt = $conn->prepare("INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->bind_param("ssiissss", $email, $password_hash, $salt_a, $salt_b, $screenname, $image_path, $bio, $unique_id);
             $stmt->execute();
 
             if ($stmt == FALSE) 
