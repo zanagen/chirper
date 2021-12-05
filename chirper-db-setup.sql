@@ -27,7 +27,7 @@ CREATE TABLE file_data(
     email VARCHAR(64) NOT NULL,
     file_name VARCHAR(64) NOT NULL,
     content VARCHAR(65365) NOT NULL,
-    CONSTRAINT `fk_email`
+    CONSTRAINT `fk_email_one`
         FOREIGN KEY (email) REFERENCES credentials (email)
         ON DELETE CASCADE
         ON UPDATE RESTRICT
@@ -39,7 +39,7 @@ CREATE TABLE post(
     post_timestamp TIMESTAMP NOT NULL,
     post_image_path VARCHAR(128) NOT NULL,
     post_description VARCHAR(256) NOT NULL,
-    CONSTRAINT `fk_email`
+    CONSTRAINT `fk_email_two`
         FOREIGN KEY (email) REFERENCES credentials (email)
         ON DELETE CASCADE
         ON UPDATE RESTRICT
