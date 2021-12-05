@@ -6,7 +6,7 @@
 
     // connect to the database using master account
     $conn = new mysqli($hn, $un, $pw, $db);
-    if ($conn->connect_error) die("Couldn't connect to the database; please try again later. (signup)");
+    if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (signup)"));
 
     // tab name
     echo<<<_END

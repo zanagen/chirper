@@ -4,13 +4,12 @@
     function top_bar()
     {
         echo<<<_END
-        <div className="topbar" style="font-weight: bold; font-size: 30px;">
+        <div className="topbar" style="font-weight: bold; font-size: 30px; background-color:#c5edeb; padding-bottom:5px; margin-bottom:5px; border:2px solid blue; position:static;">
             <a href='home.php'>Chirper</a>
             <div style="float:right">
                 <a href='settings.php' style="margin:20px;">Settings</a>
                 <a href='profile.php'>Profile</a>
             </div>
-            
         </div>
         _END;
     }
@@ -172,6 +171,18 @@
             return "";
         }
         return "Invalid bio: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
+    }
+
+    // displays logout html form
+    function logout_form()
+    {
+        // displays logout submit button
+        echo<<<_END
+        <form method="post" action="login.php" enctype="multipart/form-data">
+            <input type="hidden" name="logout" value="logout">
+            <input type="submit" value="Logout">
+        </form>
+        _END;
     }
 
 ?>

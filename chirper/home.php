@@ -8,8 +8,6 @@
     $conn = new mysqli($hn, $un, $pw, $db);
     if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (home)"));
 
-    
-
     echo<<<_END
     <head><title>Chirper Home</title></head>
     _END;
@@ -39,7 +37,7 @@
     {
         $email = $_SESSION["email"];
         echo "Welcome $email<br>";
-        echo longdate("The date is ", time());
+        echo longdate("The date is ", time()) . "<br>";
 
         // display logout button
         logout_form();
@@ -77,20 +75,6 @@
             </br>
             <input type="hidden" name="insert" value="insert">
             <input type="submit" value="Submit">
-        </form>
-        <br>
-        _END;
-    }
-
-    // displays logout html form
-    function logout_form()
-    {
-        // displays logout submit button
-        echo<<<_END
-        <br>
-        <form method="post" action="login.php" enctype="multipart/form-data">
-            <input type="hidden" name="logout" value="logout">
-            <input type="submit" value="Logout">
         </form>
         <br>
         _END;

@@ -6,7 +6,7 @@
 
     // connect to the database using master account
     $conn = new mysqli($hn, $un, $pw, $db);
-    if ($conn->connect_error) die("Couldn't connect to the database; please try again later. (login)");
+    if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (login)"));
 
     // tab name
     echo<<<_END
@@ -226,5 +226,5 @@
             input_error($valid_email);
         }
     }
-    
+
 ?>
