@@ -47,6 +47,18 @@ CREATE TABLE post(
         ON UPDATE RESTRICT
 );
 
+-- create the folowing table
+--      email -> current user
+--      folowing_user -> all users the current user is following
+CREATE TABLE follow(
+    email VARCHAR(64) NOT NULL,
+    following_user VARCHAR(64) NOT NULL,
+    CONSTRAINT `fk_email_three`
+        FOREIGN KEY (email) REFERENCES credentials (email)
+        ON DELETE CASCADE
+        ON UPDATE RESTRICT
+);
+
 -- create master login user and grant all permissions
 CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';
 GRANT ALL ON chirper_db.credentials TO 'admin'@'localhost';
