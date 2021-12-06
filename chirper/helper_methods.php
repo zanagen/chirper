@@ -63,7 +63,7 @@
         // if failed to connect to the database
         if ($stmt == FALSE)
         {
-            die(mysql_error("Couldn't connect to the database; please try again later. (login)"));
+            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
         }
         else if ($result->num_rows) // if email exists in the database
         {
@@ -79,7 +79,7 @@
         }
         else // if email doesn't exist
         {
-            die(input_error("Email does not exist in the database; please create a new account. (login)"));
+            die(input_error("Email does not exist in the database; please create a new account. (helper)"));
         }
         $stmt->close();
         $result->close();
@@ -254,6 +254,34 @@
             return "";
         }
         return "Invalid text: only the following characters are allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$\"#%():+=' (signup)";
+    }
+
+    //---------------------------------
+    // Validate screen name
+    //---------------------------------
+    
+    function validateScreenname($screenname)
+    {
+        if (strlen($screenname) == 0)
+        {
+            return "Invalid screen name: no screen name was entered. (signup)";
+        }
+        else if (strlen($screenname) < 5)
+        {
+            return "Invalid screen name: screen name must be 5+ characters long. (signup)";
+        }
+        else if (preg_match('/\s/', $screenname))
+        {
+            return "Invalid screen name: no spaces allowed. (signup)";
+        }
+        else if (!preg_match("/^[-A-Za-z0-9_]*$/", $screenname))
+        {
+            return "Invalid screen name: only letters, numbers, underscores, and dashes are allowed. (signup)";
+        }
+        else
+        {
+            return "";
+        }
     }
     
     //------------------------------------------------------------------

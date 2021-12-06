@@ -345,32 +345,5 @@
         $conn->close();
     }
 
-    // HELPER METHODS
-
-    // validate screen name
-    function validateScreenname($screenname)
-    {
-        if (strlen($screenname) == 0)
-        {
-            return "Invalid screen name: no screen name was entered. (signup)";
-        }
-        else if (strlen($screenname) < 5)
-        {
-            return "Invalid screen name: screen name must be 5+ characters long. (signup)";
-        }
-        else if (preg_match('/\s/', $screenname))
-        {
-            return "Invalid screen name: no spaces allowed. (signup)";
-        }
-        else if (!preg_match("/^[-A-Za-z0-9_]*$/", $screenname))
-        {
-            return "Invalid screen name: only letters, numbers, underscores, and dashes are allowed. (signup)";
-        }
-        else
-        {
-            return "";
-        }
-    }
-
     
 ?>
