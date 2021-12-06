@@ -45,6 +45,47 @@
         _END;
     }
 
+    //---------------------------------
+    // Credentials User Data
+    // Takes in email and connection
+    // Queries credentials table
+    // Returns screen name, profile image path, user's bio, and unique id
+    //---------------------------------
+
+    function get_user_data($email, $conn)
+    {
+        // get results from searching in the database for entered email
+        $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        // if failed to connect to the database
+        if ($stmt == FALSE)
+        {
+            die(mysql_error("Couldn't connect to the database; please try again later. (login)"));
+        }
+        else if ($result->num_rows) // if email exists in the database
+        {
+            // pull row data
+            $row = $result->fetch_array(MYSQLI_ASSOC);
+
+            $user_data['screenname'] = $row['screenname'];
+            $user_data['image_path'] = $row['image_path'];
+            $user_data['bio'] = $row['bio'];
+            $user_data['unique_id'] = $row['unique_id'];
+            
+            return $user_data;
+        }
+        else // if email doesn't exist
+        {
+            die(input_error("Email does not exist in the database; please create a new account. (login)"));
+        }
+        $stmt->close();
+        $result->close();
+        $conn->close();
+    }
+
     //------------------------------------------------------------------
     // Sanitizing
     //------------------------------------------------------------------
@@ -183,7 +224,7 @@
         {
             if (move_uploaded_file($_FILES["userimage"]["tmp_name"], $target_file)) 
             {
-                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.";
+                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.\n";
             } 
             else 
             {

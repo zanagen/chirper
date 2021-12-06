@@ -13,4 +13,6 @@
     _END;
 
     top_bar();
+
+    // change password, screen name, profile image, bio
 ?>
