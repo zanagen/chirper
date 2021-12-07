@@ -168,9 +168,15 @@
                             echo $email . "; " . $image_path . "; " . $description;
 
                             // push to database
-                            $stmt = $conn->prepare("INSERT INTO post(email, post_image_path, post_description) VALUES(?, ?, ?)");
-                            $stmt->bind_param("sss", $email, $image_path, $description);
-                            $stmt->execute();
+
+                            $query = "INSERT INTO post(email, post_image_path, post_description) VALUES($email, $image_path, $description)";
+                            $result = $conn->query($query);
+
+                            if (!$result)
+                            {
+                                mysql_error("Failed to add new post to database; please try again later. (home)");
+                            }
+                            
                         }
                         else // if email doesn't exist
                         {
