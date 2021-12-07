@@ -28,6 +28,88 @@
         $bio = $user_data['bio'];
         $unique_id = $user_data['unique_id'];
 
+        if (isset($_POST["change_data"]) && $_POST["change_data"] == "yes")
+        {
+            display_change_user_data_form();
+        }
+        else if (isset($_POST["change_user_data"]) && $_POST["change_user_data"] == "yes")
+        {
+            // if screenname is set
+            if (isset($_POST["screenname"]) && $_POST["screenname"] != "")
+            {
+                $screenname = sanitize($conn, "screenname");
+                
+                // if screenname is valid
+                $valid_screenname = validateScreenname($screenname);
+                if ( strcmp($valid_screenname, "") == 0)
+                {
+                    // if image is set
+                    if (file_exists($_FILES["userimage"]["tmp_name"]))
+                    {
+                        $valid_image = uploadImage();
+
+                        // if validating and uploading image was successful
+                        if ( strcmp($valid_image, "") == 0 )
+                        {
+                            // if bio is set
+                            if (isset($_POST["bio"]) && $_POST["bio"] != "")
+                            {
+                                $bio = sanitize($conn, "bio");
+
+                                // if bio is valid
+                                $valid_bio = validate_text($bio);
+                                if ( strcmp($valid_bio, "") == 0 )
+                                {
+                                    // update user credentials in the database
+                                    update_credentials_table($conn, $email, $screenname, $_FILES["userimage"]["name"], $bio);
+
+                                }
+                                else
+                                {
+                                    input_error($valid_bio);
+                                }
+                            }
+                            else
+                            {
+                                input_error("No bio. (settings)");
+                            }
+                        }
+                        else
+                        {
+                            input_error($valid_image);
+                        }
+                    }
+                    else
+                    {
+                        input_error("No image. (settings)");
+                    }
+                }
+                else
+                {
+                    input_error($valid_screenname);
+                }
+            }
+            else 
+            {
+                input_error("No screen name. (settings)");
+            }
+
+            display_user_data($email, $screenname, $image_path, $bio);
+            display_change_user_data_button();
+        }
+        else
+        {
+            display_user_data($email, $screenname, $image_path, $bio);
+            display_change_user_data_button();
+        }
+    }
+    else // session isn't fresh, prompt user to login again
+    {
+        echo "Please <a href='login.php'>click here</a> to log in. (settings)";
+    }
+
+    function display_user_data($email, $screenname, $image_path, $bio)
+    {
         echo<<<_END
             <div style="display: flex; flex-direction: column;">
                 <span><b>Email: </b>$email</span>
@@ -38,41 +120,38 @@
                 </div>
                 <span><b>Bio: </b>$bio</span>
             </div>
+            <br>
         _END;
-
-        display_change_screenname_form();
-
-        if (isset($_POST["change_screenname"]))
-        {
-            $new_screenname = sanitize($conn, "screenname");
-
-            // if screenname is valid
-            $valid_screenname = validateScreenname($screenname);
-            if ( strcmp($valid_screenname, "") == 0)
-            {
-                change_screenname($email, $new_screenname, $conn);
-            }
-        }
-    }
-    else // session isn't fresh, prompt user to login again
-    {
-        echo "Please <a href='login.php'>click here</a> to log in. (settings)";
     }
 
-    function display_change_screenname_form()
+    function display_change_user_data_form()
     {
         // displays change screenname submit button
         echo<<<_END
         <form method="post" action="settings.php" enctype="multipart/form-data">
             Screen Name: <input required type="text" name="screenname" maxlength="64">
-            <br>
-            <input type="hidden" name="change_screenname" value="yess">
-            <input type="submit" value="Change Screen Name">
+            </br>
+            Image Icon: <input required type="file" name="userimage" accept="image/*" width="100" height="100">
+            </br>
+            Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
+            </br>
+            <input type="hidden" name="change_user_data" value="yes">
+            <input type="hidden" name="change_data" value="no">
+            <input type="submit" value="Change Data">
         </form>
         _END;
     }
 
-    function change_screenname($email, $new_screenname, $conn)
+    function display_change_user_data_button()
+    {
+        echo<<<_END
+        <form method="post" action="settings.php" enctype="multipart/form-data">
+            <input type="hidden" name="change_data" value="yes">
+            <input type="submit" value="Change screen name, profile pic, or bio">
+        </form>
+        _END;
+    }
+    function update_credentials_table($conn, $email, $screenname, $image_name, $bio)
     {
         // get results from searching in the database for entered email
         $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
@@ -88,8 +167,9 @@
         else if ($result->num_rows) // if email exists in the database
         {
             // update record in credentials table
-            $stmt = $conn->prepare("UPDATE credentials SET screenname = ? WHERE email = ?");
-            $stmt->bind_param("ss", $new_screenname, $email);
+            $image_path = "uploads/" . $image_name;
+            $stmt = $conn->prepare("UPDATE credentials SET screenname = ?, image_path = ?, bio = ? WHERE email = ?");
+            $stmt->bind_param("ssss", $screenname, $image_path, $bio, $email);
             $stmt->execute();
 
             if ($stmt == FALSE) 
