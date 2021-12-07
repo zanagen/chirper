@@ -23,7 +23,7 @@ CREATE TABLE credentials(
 );
 
 -- create the file_data table
--- OLD CODE, WILL DELETE THIS
+/*
 CREATE TABLE file_data(
     email VARCHAR(64) NOT NULL,
     file_name VARCHAR(64) NOT NULL,
@@ -33,6 +33,7 @@ CREATE TABLE file_data(
         ON DELETE CASCADE
         ON UPDATE RESTRICT
 );
+*/
 
 -- create the posts table
 CREATE TABLE post(
