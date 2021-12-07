@@ -12,6 +12,34 @@
     <head><title>Chirper Home</title></head>
     _END;
 
+    echo<<<_END
+        <body>
+        <script>
+
+            // validate post description
+            function validateContent(form){
+                if (form.description.value == ""){
+                    // open popup / alert box to display errors and prevent form from being submitted by returning false
+                    alert("A post description is required.")
+                    return false
+                }
+                else if (form.description.value.length > 256){
+                    // open popup / alert box to display errors and prevent form from being submitted by returning false
+                    alert("A post cannot contain more than 256 characters.")
+                    return false
+                }
+                else if(!preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", form.description.value)){
+                    // open popup / alert box to display errors and prevent form from being submitted by returning false
+                    alert("A post must contain only letters, numbers, _,-.,!?@*'$\"#%():+='")
+                    return false
+                }
+                // allow form to be submitted by returning true
+                return true
+            }
+        </script>
+        </body>
+    _END;
+
     top_bar();
 
     // start session
@@ -31,6 +59,16 @@
         // display logout button
         logout_form();
 
+        display_content($email);
+
+        // if post form was submitted
+        if (isset($_POST["uploadPost"]))
+        {
+            push_post_to_database($email, $conn);
+        }
+
+        // OLD CODE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        /*
         // display content data preview or full display (preview set to default)
         display_full_content_data_html();
         
@@ -45,13 +83,161 @@
 
         // display user data
         display_data($conn, $email);
-
+        */
     }
     else // session isn't fresh, prompt user to login again
     {
         echo "Please <a href='login.php'>click here</a> to log in. (home)";
     }
 
+    function display_content($email)
+    {
+        $main_page = <<<_END
+        <h2>Hello World!</h2>    
+        <div style="display: flex; flex-direction: row; justify-content: space-around; border: 5px solid black;">
+                
+            <div style="display: flex; flex-basis: 25%; flex-direction: column; border: 5px solid blue;">
+                <h2>Following</h2>
+                <span>display logged in user's followers / other users the current user is following</span>
+            </div>
+            <div style="display: flex; flex-basis: 75%; flex-direction: column; border: 5px solid green;">
+                <h2>Posts</h2>
+                <span>display posts starting at most recent post by timestamp</span>
+        _END;
+        $main_page .= display_post_form();
+        $main_page .=  <<<_END
+            </div>
+        </div>
+        _END;
+        echo $main_page;
+    }
+
+    // display post form
+    function display_post_form()
+    {
+        return <<<_END
+        <div style="border: 5px solid black;">
+            <form method="post" action="home.php" onsubmit="return validatePost(this)" enctype="multipart/form-data">
+                <b>Image Upload</b> <input required type="file" name="userimage" accept="image/*">
+                </br>
+                <b>Description:</b> <input required type="text" name="description">
+                </br>
+                <input type="hidden" name = "uploadPost" value= "upload">
+                <input type="submit" value="submit">
+            </form>
+        </div>
+        _END;
+    }
+
+    function push_post_to_database($email, $conn)
+    {
+        // if image is set
+        if (file_exists($_FILES["userimage"]["tmp_name"]))
+        {
+            $valid_image = uploadImage();
+            // if validating and uploading image was successful
+            if ( strcmp($valid_image, "") == 0 )
+            {
+                // if description is set
+                if (isset($_POST["description"]) && $_POST["description"] != "")
+                {
+                    $description = sanitize($conn, "description");
+
+                    // if description is valid
+                    $valid_description = validate_text($description);
+                    if ( strcmp($valid_description, "") == 0 )
+                    {
+                        // pass to database
+
+                        // get results from searching in the database for entered email
+                        $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
+                        $stmt->bind_param("s", $email);
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+
+                        // if failed to connect to the database
+                        if ($stmt == FALSE)
+                        {
+                            die(mysql_error("Couldn't connect to the database; please try again later. (home)"));
+                        }
+                        else if ($result->num_rows) // if email exists in the database
+                        {
+                            // path to image
+                            $image_path = "uploads/" . $_FILES["userimage"]["name"];
+
+                            echo $email . "; " . $image_path . "; " . $description;
+
+                            // push to database
+                            $stmt = $conn->prepare("INSERT INTO post(email, post_image_path, post_description) VALUES(?, ?, ?)");
+                            $stmt->bind_param("sss", $email, $image_path, $description);
+                            $stmt->execute();
+                        }
+                        else // if email doesn't exist
+                        {
+                            die(input_error("Email does not exist in the database; please create a new account. (home)"));
+                        }
+                        $stmt->close();
+                        $result->close();
+                        $conn->close();
+
+
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    // HELPER METHODS
+
+    // destroy session data
+    function destroy_session_data()
+    {
+        $_SESSION = array();
+        setcookie(session_name(), "", time() - 2000000, '/');
+        session_destroy();
+    }
+
+    // sanitizes name and contents
+    function get_post($conn, $var)
+    {
+        return $conn->real_escape_string($_POST[$var]);
+    }
+
+    // time
+    function longdate($text, $timestamp)
+    {
+        return $text . date("l F jS Y", $timestamp) . "<br>";
+    }
+
+    /*
+    // validates text from the text box
+    // allowed: uppercase letters, lowercase letters, '-', '_'
+    function validate_name($input)
+    {
+        if (preg_match("/^[-A-Za-z_]*$/", $input))
+        {
+            return true;
+        }
+        return false;
+    }
+    */
+
+    /*
+    // validates text file contents
+    // allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$"#%():+='
+    function validate_contents($input)
+    {
+        if (preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", $input) && strlen($input) != 0)
+        {
+            return true;
+        }
+        return false;
+    }
+    */
+
+    /*
     // displays html form
     function display_form()
     {
@@ -68,7 +254,9 @@
         <br>
         _END;
     }
+    */
 
+    /*
     function display_data($conn, $email)
     {
         // get results from serching in the database for user-related data
@@ -119,7 +307,9 @@
         $stmt->close();
         $result->close();
     }
+    */
 
+    /*
     // inserts a new row / record data into the table
     function insert_data($conn, $email)
     {
@@ -183,7 +373,9 @@
             input_error("Must include a name. (home)");
         }
     }
+    */
 
+    /*
     // uploads the text file and inserts data into the database table
     function upload_and_insert_data($name, $contents, $ext, $email)
     {
@@ -213,7 +405,9 @@
         }
         $stmt->close();
     }
+    */
 
+    /*
     // html form for user to choose to display full content or not
     function display_full_content_data_html()
     {
@@ -231,53 +425,9 @@
         <br>
         _END;
     }
-
-
-
-    // HELPER METHODS
-
-    // destroy session data
-    function destroy_session_data()
-    {
-        $_SESSION = array();
-        setcookie(session_name(), "", time() - 2000000, '/');
-        session_destroy();
-    }
-
-    // sanitizes name and contents
-    function get_post($conn, $var)
-    {
-        return $conn->real_escape_string($_POST[$var]);
-    }
-
-    // validates text from the text box
-    // allowed: uppercase letters, lowercase letters, '-', '_'
-    function validate_name($input)
-    {
-        if (preg_match("/^[-A-Za-z_]*$/", $input))
-        {
-            return true;
-        }
-        return false;
-    }
-
-    // validates text file contents
-    // allowed: word characters (letters, numbers, '_'), special characters '-.,!?@*'$"#%():+='
-    function validate_contents($input)
-    {
-        if (preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", $input) && strlen($input) != 0)
-        {
-            return true;
-        }
-        return false;
-    }
-
-    // time
-    function longdate($text, $timestamp)
-    {
-        return $text . date("l F jS Y", $timestamp) . "<br>";
-    }
+    */
     
+    /*
     // takes in multi-line file content and returns first 3 lines 
     function get_first_three_lines_of_multi_line_content($input)
     {
@@ -293,4 +443,5 @@
             return "<pre>" . $first_three_lines . "...</pre>";
         }
     }
+    */
 ?>
