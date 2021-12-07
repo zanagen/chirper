@@ -6,6 +6,48 @@
 
 //SELECT * from post where email = EMAIL and post_timestamp = TIMESTAMP;
 
+
+    //---------------------------------
+    // JavaScript validation called in post
+    //---------------------------------
+
+    echo<<<_END
+            <script>
+            function validatePost(form){
+                fail = validateContent()
+
+                // if no errors
+                    if (fail == "")
+                    {
+                        // allow form to be submitted by returning true
+                        return true
+                    }
+                    else
+                    {
+                        // open popup / alert box to display errors
+                        alert(fail)
+
+                        // prevent form from being submitted by returning false
+                        return false
+                    }
+            }
+
+            function validateContent(field){
+                if (field == ""){
+                    return "A post description is required."
+                }
+                else if (field.length > 256){
+                    return "A post cannot contain more than 256 characters."
+                }
+                else if(!preg_match("/^[-\.\w\s_,!?@*$#%()'\":+=]*$/", field)){
+                    return "A post must contain only letters, numbers, _,-.,!?@*'$\"#%():+='"
+                }
+                return ""
+            }
+            </script>
+    _END;
+
+
 function post($email, $time){
 	echo <<<_END
 <html>
@@ -26,19 +68,35 @@ _END;
 }
 
 function postForm(){
-	echo <<<_END
+    echo <<<_END
 	<body>
-	<form method="post" action="post.php" onsubmit="return validate(this)" enctype="multipart/form-data"><pre>
-<b>Username:</b> <input required type="text" name="username">
-<b>Email:</b> <input required type="email" name="email">
-<b>Password:</b> <input required type="password" name="password">
-<input type="hidden" name = "signup" value= "signup">
-<input type="submit" value="Register"></pre>
-</form>
-<form method="post" action="mt2_userLogin.php" enctype="multipart/form-data"><input type="submit" value="Log In"></form>
-</body>
-_END
+        <form method="post" action="post.php" onsubmit="return validatePost(this)" enctype="multipart/form-data">
+            <b>Image Upload</b> <input required type="file" name="userimage" accept="image/*">
+            <b>Description:</b> <input required type="text" name="description">
+            <input type="hidden" name = "upload" value= "upload">
+            <input type="submit" value="submit">
+        </form>
+    </body>
+_END;
 }
+
+function addPost($connection){
+
+  
+
+    if (isset($_POST["upload"])) { 
+        uploadImage();
+    }
+
+}
+
+postForm();
+
+
+//What needs to be done:
+
+//Validate input into the post form
+//Have post function use user data (icon + name), timestamp, picture, description (256 characters)
 
 //------------------------------------------------------------------
 // validate image

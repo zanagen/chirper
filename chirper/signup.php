@@ -13,138 +13,137 @@
     <head><title>Chirper Signup</title></head>
     _END;
 
-    // JavaScript validation called in signup_html()
+    //---------------------------------
+    // JavaScript validation called in signup_html
+    //---------------------------------
+
     echo<<<_END
-    <body>
-        <script>
+        <body>
+            <script>
 
-            // validate email and password
-            function validate(form)
-            {
-                // gather error messages
-                fail = validateEmail(form.email.value)
-                fail += validatePassword(form.password.value)
-                fail += validateScreenname(form.screenname.value)
+                // validate email and password
+                function validate(form)
+                {
+                    // gather error messages
+                    fail = validateEmail(form.email.value)
+                    fail += validatePassword(form.password.value)
+                    fail += validateScreenname(form.screenname.value)
 
-                // if no errors
-                if (fail == "")
-                {
-                    // allow form to be submitted by returning true
-                    return true
-                }
-                else
-                {
-                    // open popup / alert box to display errors
-                    alert(fail)
+                    // if no errors
+                    if (fail == "")
+                    {
+                        // allow form to be submitted by returning true
+                        return true
+                    }
+                    else
+                    {
+                        // open popup / alert box to display errors
+                        alert(fail)
 
-                    // prevent form from being submitted by returning false
-                    return false
+                        // prevent form from being submitted by returning false
+                        return false
+                    }
                 }
-            }
 
-            // checks if email input is valid
-            //      format: zzz@zzz.zzz or zzz.zzz@zzz.zzz -- local@domain.ending
-            //
-            //      if valid, return empty string
-            //      if invalid, return error message
-            function validateEmail(field)
-            {
-                if ( field == "" )
+                // checks if email input is valid
+                //      format: zzz@zzz.zzz or zzz.zzz@zzz.zzz -- local@domain.ending
+                //
+                //      if valid, return empty string
+                //      if invalid, return error message
+                function validateEmail(field)
                 {
-                    return "No email was entered. "
+                    if ( field == "" )
+                    {
+                        return "No email was entered. "
+                    }
+                    else if ( !((field.indexOf(".") > 0) && (field.indexOf("@") > 0)) 
+                                || /[^a-zA-Z0-9.@_-]/.test(field) )
+                    {
+                        return "Invalid email address. "
+                    }
+                    else
+                    {
+                        return ""
+                    }
                 }
-                else if ( !((field.indexOf(".") > 0) && (field.indexOf("@") > 0)) 
-                            || /[^a-zA-Z0-9.@_-]/.test(field) )
-                {
-                    return "Invalid email address. "
-                }
-                else
-                {
-                    return ""
-                }
-            }
 
-            // checks if password is valid
-            //      must be longer than 5 characters long
-            //      must have upper and lower case letters, at least 1 number
-            //      must have special characters
-            //
-            //      if valid, return empty string
-            //      if invalid, return error message
-            function validatePassword(field)
-            {
-                const noWhiteSpace = field.replace(/\s+/g, '')
-                if ( field == "" )
+                // checks if password is valid
+                //      must be longer than 5 characters long
+                //      must have upper and lower case letters, at least 1 number
+                //      must have special characters
+                //
+                //      if valid, return empty string
+                //      if invalid, return error message
+                function validatePassword(field)
                 {
-                    // if field is empty
-                    return "No password was entered. "
+                    const noWhiteSpace = field.replace(/\s+/g, '')
+                    if ( field == "" )
+                    {
+                        // if field is empty
+                        return "No password was entered. "
+                    }
+                    else if ( /\s/.test(field) )
+                    {
+                        // if password contains any whitespace
+                        return "Password must not contain spaces. "
+                    }
+                    else if ( field.length < 5 )
+                    {
+                        // if field length is less than 5 characters
+                        return "Password must be at least 5 characters long. "
+                    }
+                    else if ( !/[a-z]/.test(field) )
+                    {
+                        // if field does not contain lowercase letter
+                        return "Password must contain a lowercase letter. "
+                    }
+                    else if ( !/[A-Z]/.test(field) )
+                    {
+                        // if field does not contain uppercase letter
+                        return "Password must contain an uppercase letter. "
+                    }
+                    else if ( !/[0-9]/.test(field) )
+                    {
+                        // if field does not contain a number
+                        return "Password must contain a number. "
+                    }
+                    else
+                    {
+                        return ""
+                    }
                 }
-                else if ( /\s/.test(field) )
-                {
-                    // if password contains any whitespace
-                    return "Password must not contain spaces. "
-                }
-                else if ( field.length < 5 )
-                {
-                    // if field length is less than 5 characters
-                    return "Password must be at least 5 characters long. "
-                }
-                else if ( !/[a-z]/.test(field) )
-                {
-                    // if field does not contain lowercase letter
-                    return "Password must contain a lowercase letter. "
-                }
-                else if ( !/[A-Z]/.test(field) )
-                {
-                    // if field does not contain uppercase letter
-                    return "Password must contain an uppercase letter. "
-                }
-                else if ( !/[0-9]/.test(field) )
-                {
-                    // if field does not contain a number
-                    return "Password must contain a number. "
-                }
-                else
-                {
-                    return ""
-                }
-            }
 
-            // checks if screen name is valid
-            //      must be longer than 5 characters long
-            //      no spaces
-            //      only upper / lower case letters, numbers, underscore, and dash allowed
-            function validateScreenname(field)
-            {
-                if ( field == "" )
+                // checks if screen name is valid
+                //      must be longer than 5 characters long
+                //      no spaces
+                //      only upper / lower case letters, numbers, underscore, and dash allowed
+                function validateScreenname(field)
                 {
-                    return "No screen name was entered. "
+                    if ( field == "" )
+                    {
+                        return "No screen name was entered. "
+                    }
+                    else if ( field.length < 5 )
+                    {
+                        return "Screen names must be at least 5 characters long. "
+                    }
+                    else if ( /\s/.test(field) )
+                    {
+                        // if password contains any whitespace
+                        return "Screen name must not contain spaces. "
+                    }
+                    else if ( /[^a-zA-Z0-9_-]/.test(field) )
+                    {
+                        return "Only the following characters are allowed for screen names: a-z, A-Z, 0-9, -, and _. "
+                    }
+                    else
+                    {
+                        return ""
+                    }
                 }
-                else if ( field.length < 5 )
-                {
-                    return "Screen names must be at least 5 characters long. "
-                }
-                else if ( /\s/.test(field) )
-                {
-                    // if password contains any whitespace
-                    return "Screen name must not contain spaces. "
-                }
-                else if ( /[^a-zA-Z0-9_-]/.test(field) )
-                {
-                    return "Only the following characters are allowed for screen names: a-z, A-Z, 0-9, -, and _. "
-                }
-                else
-                {
-                    return ""
-                }
-            }
-        </script>
-    </body>
+            </script>
+        </body>
     _END;
-
-
-
-
 
     // display the signup form
     signup_html();
@@ -243,13 +242,6 @@
 
                                                 // insert user credentials to the database
                                                 insert_to_credentials_table($conn, $email, $hash, $salt_a, $salt_b, $screenname, $_FILES["userimage"]["name"], $bio);
-
-
-
-
-
-
-
 
                                             }
                                             else
