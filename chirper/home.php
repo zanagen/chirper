@@ -95,10 +95,20 @@
         $main_page = <<<_END
         <h2>Hello World!</h2>    
         <div style="display: flex; flex-direction: row; justify-content: space-around; border: 5px solid black;">
-                
+            
             <div style="display: flex; flex-basis: 25%; flex-direction: column; border: 5px solid blue;">
                 <h2>Following</h2>
                 <span>display logged in user's followers / other users the current user is following</span>
+                <div style=" width: 200px; margin: 0 auto; display: inline;>
+                    <b>Search: </b> <input required type="text" name="search_users">
+
+                    <input required type="text" name="search_users">
+                    <input type="submit" value="submit">
+                    <br>
+
+                    <input type="submit" value="Followers">
+                    <input type="submit" value="Following">
+                </div>
             </div>
             <div style="display: flex; flex-basis: 75%; flex-direction: column; border: 5px solid green;">
                 <h2>Posts</h2>
