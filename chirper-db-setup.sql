@@ -64,3 +64,20 @@ CREATE TABLE follow(
 CREATE USER 'admin'@'localhost' IDENTIFIED BY 'admin';
 GRANT ALL ON chirper_db.credentials TO 'admin'@'localhost';
 GRANT ALL ON chirper_db.file_data TO 'admin'@'localhost';
+
+
+
+
+
+
+-- common commands
+
+
+-- mysql -u root –p
+-- `enter`
+USE chirper_db;
+SELECT * FROM [tablename];
+SELECT email FROM credentials WHERE email = "[email]";
+INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?, ?);
+UPDATE credentials SET screenname = ?, image_path = ?, bio = ? WHERE email = ?;
+DELETE FROM [tablename] WHERE [columnname] = "";
