@@ -189,13 +189,19 @@
 
                             // push to database
 
-                            $query = "INSERT INTO post(email, post_image_path, post_description) VALUES($email, $image_path, $description)";
-                            $result = $conn->query($query);
+                            $stmt = $conn->prepare("INSERT INTO post(email, post_image_path, post_description) VALUES(?, ?, ?)");
+                            $stmt->bind_param("sss", $email, $image_path, $description);
+                            $stmt->execute();
+                            $result = $stmt->get_result();
 
-                            if (!$result)
-                            {
-                                mysql_error("Failed to add new post to database; please try again later. (home)");
-                            }
+                            // tried regular way of inserting
+                            // $query = "INSERT INTO post(email, post_image_path, post_description) VALUES($email, $image_path, $description)";
+                            // $result = $conn->query($query);
+
+                            // if (!$result)
+                            // {
+                            //     mysql_error("Failed to add new post to database; please try again later. (home)");
+                            // }
                             
                         }
                         else // if email doesn't exist
