@@ -99,16 +99,26 @@
             <div style="display: flex; flex-basis: 25%; flex-direction: column; border: 5px solid blue;">
                 <h2>Following</h2>
                 <span>display logged in user's followers / other users the current user is following</span>
-                <div style=" width: 200px; margin: 0 auto; display: inline;>
-                    <b>Search: </b> <input required type="text" name="search_users">
+                
+                <div style="display: flex; flex-direction: column;">
 
-                    <input required type="text" name="search_users">
-                    <input type="submit" value="submit">
-                    <br>
-
-                    <input type="submit" value="Followers">
-                    <input type="submit" value="Following">
+                    <form method="post" action="search.php" enctype="multipart/form-data">
+                        <label> Search: </label> 
+                        <input type="text" name="search"> 
+                        <input type="submit" value="search">
+                    </form>
                 </div>
+                <div style="display: flex; flex-direction: row;">
+
+                    <form method="post" action="follow.php" enctype="multipart/form-data">
+                        <input type="submit" name="followers" value="Followers">
+                    </form>
+
+                    <form method="post" action="follow.php" enctype="multipart/form-data">
+                        <input type="submit" name="following" value="Following">
+                    </form>
+                </div>
+                
             </div>
             <div style="display: flex; flex-basis: 75%; flex-direction: column; border: 5px solid green;">
                 <h2>Posts</h2>
