@@ -102,6 +102,14 @@
         $sanitized = htmlentities($sanitized);
         return $sanitized;
     }
+
+     //---------------------------------
+    // Sanitize's variable and its contents
+    //---------------------------------
+    function get_post($conn, $var)
+    {
+        return $conn->real_escape_string($_POST[$var]);
+    }
     
     //------------------------------------------------------------------
     // Validation

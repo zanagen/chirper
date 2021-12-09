@@ -236,11 +236,7 @@
         session_destroy();
     }
 
-    // sanitizes name and contents
-    function get_post($conn, $var)
-    {
-        return $conn->real_escape_string($_POST[$var]);
-    }
+
 
     // time
     function longdate($text, $timestamp)
