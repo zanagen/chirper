@@ -194,19 +194,19 @@
 
                             // push to database
 
-                            $stmt = $conn->prepare("INSERT INTO post(email, post_image_path, post_description) VALUES(?, ?, ?)");
-                            $stmt->bind_param("sss", $email, $image_path, $description);
-                            $stmt->execute();
-                            $result = $stmt->get_result();
+                            // $stmt = $conn->prepare("INSERT INTO post(email, post_image_path, post_description) VALUES(?, ?, ?)");
+                            // $stmt->bind_param("sss", $email, $image_path, $description);
+                            // $stmt->execute();
+                            // $result = $stmt->get_result();
 
-                            // tried regular way of inserting
-                            // $query = "INSERT INTO post(email, post_image_path, post_description) VALUES($email, $image_path, $description)";
-                            // $result = $conn->query($query);
+                            //tried regular way of inserting
+                            $query = "INSERT INTO post(email, post_image_path, post_description) VALUES($email, $image_path, $description)";
+                            $result = $conn->query($query);
 
-                            // if (!$result)
-                            // {
-                            //     mysql_error("Failed to add new post to database; please try again later. (home)");
-                            // }
+                            if (!$result)
+                            {
+                                mysql_error("Failed to add new post to database; please try again later. (home)");
+                            }
                             
                         }
                         else // if email doesn't exist
