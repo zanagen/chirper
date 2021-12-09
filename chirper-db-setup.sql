@@ -76,6 +76,8 @@ GRANT ALL ON chirper_db.file_data TO 'admin'@'localhost';
 -- mysql -u root –p
 -- `enter`
 USE chirper_db;
+SHOW TABLES;
+DESCRIBE [tablename];
 SELECT * FROM [tablename];
 SELECT email FROM credentials WHERE email = "[email]";
 INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?, ?);
