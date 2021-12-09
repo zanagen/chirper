@@ -102,12 +102,17 @@
                 
                 <div style="display: flex; flex-direction: column;">
 
-                    <form method="post" action="search.php" enctype="multipart/form-data">
+                    <form method="post" action="follow.php" enctype="multipart/form-data">
                         <label> Search: </label> 
                         <input type="text" name="search"> 
-                        <input type="submit" value="search">
+                        <input type="submit" name="search" value="search">
                     </form>
+
+                    
                 </div>
+                <form method="post" action="follow.php" enctype="multipart/form-data">
+                        <input type="submit" name="search" value="browse users">
+                </form>
                 <div style="display: flex; flex-direction: row;">
 
                     <form method="post" action="follow.php" enctype="multipart/form-data">

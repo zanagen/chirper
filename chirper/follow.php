@@ -25,10 +25,6 @@
     else if (isset($_SESSION["email"]) && isset($_SESSION["password"])) // if logged in
     {
         $email = $_SESSION["email"];
-        echo "Welcome $email<br>";
-
-        // display logout button
-        logout_form();
 
 
 
@@ -40,6 +36,10 @@
         else if (isset($_POST["followers"]))
         {
             echo "followers is set";         //TO DO HERE SPIT OUT YOUR QUERIES
+        }
+        else if (isset($_POST["search"]))
+        {
+            display_all_users($conn);
         }
         else{
             echo "there was an error";
@@ -55,8 +55,85 @@
 
 
 
-    function display_content(){
-        return 0;
+    function display_all_users($conn){
+        $query = "SELECT * FROM credentials";
+        $result = $conn->query($query);
+        if (!$result) die(mysql_fatal_error()); 
+        $rows = $result->num_rows; //returns number of frows.
+
+        //make a query that selects all the users, will display only emails with a follow button next to it. 
+        for ($j=0; $j<$rows; ++$j){
+            $result->data_seek($j);
+            $row = $result->fetch_array(MYSQLI_ASSOC);  //saves the entire row into a variable
+
+            $row_email = $row['email'];
+            echo 'User: '.$row_email."<br>";
+            echo<<<_END
+               
+
+
+            _END; 
+
+            
+        }
+        $result->close();
+
+
+        
     }
+  
+
+    //Gets the users's follows.  Returns the people that the user is following. 
+    function get_follows($conn, $email){
+        // get results from searching in the database for entered email
+        $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($stmt == FALSE)
+        {
+            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
+        }
+        else if ($result->num_rows) // if email exists in the database
+        {
+            //
+
+        }
+
+
+    }
+
+    //
+    //NOT FINISHED
+    //
+    //Gets the user's followers. Returns a list of people that follows the user. 
+    function get_followers($conn, $email){
+        // get results from searching in the database for entered email
+        $stmt = $conn->prepare("SELECT * FROM credentials WHERE following_user = ?");
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $result = $stmt->get_result();
+
+        if ($stmt == FALSE)
+        {
+            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
+        }
+        else if ($result->num_rows) // if email exists in the database
+        {
+            //
+        }
+
+
+    }
+    
+    //allows the user to follow somone
+    function follow($conn, $user_email, $email2){
+        $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
+        $result = $conn->query($query);
+        if (!$result) die(mysql_fatal_error()); 
+        //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
+    }
+
 
 ?>

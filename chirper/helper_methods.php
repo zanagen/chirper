@@ -202,7 +202,7 @@
         }
 
         // Check file size
-        if ($_FILES["userimage"]["size"] > 50000) 
+        if ($_FILES["userimage"]["size"] > 100000) 
         {
             $err_msg .= "Sorry, your file is too large. ";
             $uploadOk = 0;
@@ -283,6 +283,12 @@
             return "";
         }
     }
+
+    
+    
+
+
+
     
     //------------------------------------------------------------------
     // Errors
