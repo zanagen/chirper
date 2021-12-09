@@ -40,15 +40,6 @@
         else if (isset($_POST["search"]))
         {
             display_all_users($conn);
-
-            if (isset($_POST['follow_user']) && isset($_POST['row_email']))
-            {
-                $email_to_follow = get_post($conn, "row_email");
-                follow($conn, $email, $email_to_follow);
-                
-            }
-
-
         }
         else{
             echo "there was an error";
@@ -67,7 +58,7 @@
     function display_all_users($conn){
         $query = "SELECT * FROM credentials";
         $result = $conn->query($query);
-        if (!$result) die(mysql_fatal_error()); 
+        if (!$result) die(mysql_error("error - follows")); 
         $rows = $result->num_rows; //returns number of frows.
 
         //make a query that selects all the users, will display only emails with a follow button next to it. 
@@ -78,15 +69,8 @@
             $row_email = $row['email'];
             echo 'User: '.$row_email."<br>";
             echo<<<_END
-               <form action="follow.php" method="post">
-                <input type="hidden" name="follow_user" value="yes">
-                <input type="hidden" name="row_email" value="$row_email">
-                <input type="submit" value="FOLLOW"></form>
-                
-
+               
             _END; 
-
-
 
             
         }
@@ -139,14 +123,13 @@
         }
 
 
-
     }
     
     //allows the user to follow somone
     function follow($conn, $user_email, $email2){
         $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
         $result = $conn->query($query);
-        if (!$result) mysql_error("add new follow error.")); 
+        if (!$result) die(mysql_error("error - follows")); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
     }
 

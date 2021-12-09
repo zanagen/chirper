@@ -72,7 +72,6 @@ GRANT ALL ON chirper_db.file_data TO 'admin'@'localhost';
 
 -- common commands
 
-
 -- mysql -u root –p
 -- `enter`
 USE chirper_db;
