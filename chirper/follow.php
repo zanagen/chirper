@@ -58,7 +58,7 @@
     function display_all_users($conn){
         $query = "SELECT * FROM credentials";
         $result = $conn->query($query);
-        if (!$result) die(mysql_fatal_error()); 
+        if (!$result) die(mysql_error("error - follows")); 
         $rows = $result->num_rows; //returns number of frows.
 
         //make a query that selects all the users, will display only emails with a follow button next to it. 
@@ -131,7 +131,7 @@
     function follow($conn, $user_email, $email2){
         $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
         $result = $conn->query($query);
-        if (!$result) die(mysql_fatal_error()); 
+        if (!$result) die(mysql_error("error - follows")); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
     }
 
