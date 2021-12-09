@@ -135,7 +135,7 @@
         }
         else if ($result->num_rows) // if email exists in the database
         {
-            //
+            echo "";
         }
 
 
@@ -146,7 +146,7 @@
     function follow($conn, $user_email, $email2){
         $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
         $result = $conn->query($query);
-        if (!$result) mysql_error("add new follow error.")); 
+        if (!$result) mysql_error("add new follow error."); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
     }
 
