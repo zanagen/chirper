@@ -129,7 +129,7 @@
     function follow($conn, $user_email, $email2){
         $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
         $result = $conn->query($query);
-        if (!$result) die(mysql_error("error - follows")); 
+        if (!$result) mysql_error("error - follows")); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
     }
 
