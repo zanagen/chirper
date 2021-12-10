@@ -40,14 +40,14 @@
         else if (isset($_POST["search"]))
         {
             display_all_users($conn);
-
-            if (isset($_POST['follow_user']) && isset($_POST['row_email']))
-            {
-                $email_to_follow = get_post($conn, "row_email");
-                follow($conn, $email, $email_to_follow);
-
-            }
-
+        }
+        else if (isset($_POST['follow_user']) && isset($_POST['row_email']))
+        {
+            display_all_users($conn);
+            $email_to_follow = get_post($conn, "row_email");
+            echo $email."<br>";
+            echo $email_to_follow;
+            follow($conn, $email, $email_to_follow);
 
         }
         else{
@@ -82,7 +82,7 @@
                 <input type="hidden" name="follow_user" value="yes">
                 <input type="hidden" name="row_email" value="$row_email">
                 <input type="submit" value="FOLLOW"></form>
-                
+
 
             _END; 
 
@@ -144,7 +144,8 @@
     
     //allows the user to follow somone
     function follow($conn, $user_email, $email2){
-        $query = "INSERT INTO file VALUES" . "('$user_email', '$email2');";
+        $query = "INSERT INTO follow VALUES" . "('$user_email', '$email2');";
+        echo "<br>".$query;
         $result = $conn->query($query);
         if (!$result) mysql_error("add new follow error."); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
