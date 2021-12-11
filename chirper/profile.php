@@ -13,6 +13,10 @@
     <head><title>Chirper Profile</title></head>
     _END;
 
+    //------------------------------------------------------------------
+    // Displays content on the user profile
+    //------------------------------------------------------------------
+
     session_start();
     if (isset($_SESSION["email"]) && isset($_SESSION["password"])) // if logged in
     {
@@ -47,4 +51,7 @@
     {
         echo "Please <a href='login.php'>click here</a> to log in. (profile)";
     }
+
+    //------------------------------------------------------------------
+
 ?>

@@ -14,6 +14,9 @@
 
     top_bar();
 
+    //------------------------------------------------------------------
+    // Session Code
+    //------------------------------------------------------------------
     // start session
     session_start();
     if (isset($_POST["logout"])) // if loging out
@@ -61,8 +64,9 @@
         echo "Please <a href='login.php'>click here</a> to log in. (home)";
     }
 
-
-
+    //------------------------------------------------------------------
+    // Function to display all users
+    //------------------------------------------------------------------
 
     function display_all_users($conn){
         $query = "SELECT * FROM credentials";
@@ -95,9 +99,12 @@
 
         
     }
-  
 
-    //Gets the users's follows.  Returns the people that the user is following. 
+    //------------------------------------------------------------------
+    //Gets the users's follows. 
+    // Returns the people that the user is following. 
+    //------------------------------------------------------------------
+
     function get_follows($conn, $email){
         // get results from searching in the database for entered email
         $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
@@ -118,10 +125,14 @@
 
     }
 
+    //------------------------------------------------------------------
     //
-    //NOT FINISHED
+    // !!!!!NOT FINISHED!!!!!
     //
-    //Gets the user's followers. Returns a list of people that follows the user. 
+    // Gets the user's followers.
+    // Returns a list of people that follows the user. 
+    //------------------------------------------------------------------
+
     function get_followers($conn, $email){
         // get results from searching in the database for entered email
         $stmt = $conn->prepare("SELECT * FROM credentials WHERE following_user = ?");
@@ -142,7 +153,10 @@
 
     }
     
-    //allows the user to follow somone
+    //------------------------------------------------------------------
+    // Function that allows the user to follow someone
+    //------------------------------------------------------------------
+
     function follow($conn, $user_email, $email2){
         $query = "INSERT INTO follow VALUES" . "('$user_email', '$email2');";
         echo "<br>".$query;

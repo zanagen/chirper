@@ -145,21 +145,30 @@
         </body>
     _END;
 
-    // display the signup form
+    //------------------------------------------------------------------
+    // display the signup form using function in helper_methods.php
+    //------------------------------------------------------------------
+    
     signup_html();
 
-    // if hidden variable is set (in this case, ALWAYS TRUE when signup is submitted)
+    //------------------------------------------------------------------
+    // Checks if hidden variable is set
+    // (in this case, ALWAYS TRUE when signup is submitted)
+    //------------------------------------------------------------------
     if (isset($_POST["signup"]))
     {
         // add new user account to the database
         add_user($conn);
     }
 
-    // html for registration: email, password
-    // hidden field - used to check if signing up
+    //------------------------------------------------------------------
+    // HTML for user registration form: email, password
+    // Hidden field - used to check if signing up
     // 2 forms
     //      1 - takes in signup info
     //      2 - returns to login page
+    //------------------------------------------------------------------
+
     function signup_html()
     {
         echo "SIGNUP PAGE<br>";
@@ -188,7 +197,10 @@
         _END;
     }
 
-    // add a user to the database
+    //------------------------------------------------------------------
+    // Adds a user to the database
+    //------------------------------------------------------------------
+
     function add_user($conn)
     {
         // if email is set
@@ -297,7 +309,10 @@
         }
     }
 
-    // insert into credentials table
+    //------------------------------------------------------------------
+    // Insert brand new user into the credentials table
+    //------------------------------------------------------------------
+
     function insert_to_credentials_table($conn, $email, $password_hash, $salt_a, $salt_b, $screenname, $image_name, $bio)
     {
         // check if user credentials already exist

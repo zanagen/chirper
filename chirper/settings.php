@@ -4,7 +4,10 @@
     require_once "master-login.php";
     require_once "helper_methods.php";
 
+    //------------------------------------------------------------------
     // connect to the database using master account
+    //------------------------------------------------------------------
+
     $conn = new mysqli($hn, $un, $pw, $db);
     if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (settings)"));
 
@@ -12,7 +15,9 @@
     <head><title>Chirper Settings</title></head>
     _END;
 
+    //------------------------------------------------------------------
     // change password, screen name, profile image, bio
+    //------------------------------------------------------------------
 
     session_start();
     if (isset($_SESSION["email"]) && isset($_SESSION["password"])) // if logged in
@@ -108,6 +113,10 @@
         echo "Please <a href='login.php'>click here</a> to log in. (settings)";
     }
 
+    //------------------------------------------------------------------
+    // HTML to display the bio information before the user changes it
+    //------------------------------------------------------------------
+
     function display_user_data($email, $screenname, $image_path, $bio)
     {
         echo<<<_END
@@ -124,26 +133,36 @@
         _END;
     }
 
+    //------------------------------------------------------------------
+    // Display the form used to change user data
+    //------------------------------------------------------------------
+
     function display_change_user_data_form()
     {
         // displays change screenname submit button
         echo<<<_END
-        <form method="post" action="settings.php" enctype="multipart/form-data">
-            Screen Name: <input required type="text" name="screenname" maxlength="64">
-            </br>
-            Image Icon: <input required type="file" name="userimage" accept="image/*" width="100" height="100">
-            </br>
-            Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
-            </br>
-            <input type="hidden" name="change_data" value="no">
-            <input type="submit" name="change" value="Change">
-        </form>
-        <form method="post" action ="settings.php" enctype="multipart/form-data">
-            <input type="hidden" name="change_data" value="no">
-            <input type="submit" name="change" value="Cancel">
-        </form>
+        <body style="display: flex; flex-direction: column; background-color: #FFF6F7;">
+            <form method="post" action="settings.php" enctype="multipart/form-data"><pre>
+                Screen Name: <input required type="text" name="screenname" maxlength="64">
+                
+                Image Icon: <input required type="file" name="userimage" accept="image/*" width="100" height="100">
+                
+                Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
+                </pre>
+                <input type="hidden" name="change_data" value="no">
+                <input type="submit" name="change" value="Change">
+            </form>
+            <form method="post" action ="settings.php" enctype="multipart/form-data">
+                <input type="hidden" name="change_data" value="no">
+                <input type="submit" name="change" value="Cancel">
+            </form>
+        </body>
         _END;
     }
+
+    //------------------------------------------------------------------
+    // Displays the button used to switch to changing the user data
+    //------------------------------------------------------------------
 
     function display_change_user_data_button()
     {
@@ -154,6 +173,11 @@
         </form>
         _END;
     }
+
+    //------------------------------------------------------------------
+    // Function to chnage user data
+    //------------------------------------------------------------------
+
     function update_credentials_table($conn, $email, $screenname, $image_name, $bio)
     {
         // get results from searching in the database for entered email

@@ -4,16 +4,23 @@
     require_once "master-login.php";
     require_once "helper_methods.php";
 
-    // connect to the database using master account
+    //------------------------------------------------------------------
+    // Connect to the database using master account
+    //------------------------------------------------------------------
+
     $conn = new mysqli($hn, $un, $pw, $db);
     if ($conn->connect_error) die(mysql_error("Couldn't connect to the database; please try again later. (login)"));
 
-    // tab name
+    //------------------------------------------------------------------
+    // Tab name
+    //------------------------------------------------------------------
     echo<<<_END
     <head><title>Chirper Login</title></head>
     _END;
 
+    //------------------------------------------------------------------
     // JavaScript validation called in login_html()
+    //------------------------------------------------------------------
     echo<<<_END
     <body>
         <script>
@@ -114,7 +121,10 @@
     </body>
     _END;
 
-    // display the login form
+    //------------------------------------------------------------------
+    // Display the login form
+    //------------------------------------------------------------------
+    
     login_html();
 
     if (isset($_POST["login"]))
@@ -129,7 +139,9 @@
         }
     }
 
-    // html for login: email, password
+    //------------------------------------------------------------------
+    // HTML to display login: email and password required
+    //------------------------------------------------------------------
     function login_html()
     {
         echo "LOGIN PAGE<br>";
@@ -150,7 +162,10 @@
         _END;
     }
 
+    //------------------------------------------------------------------
     // checks user input vs credentials in database
+    //------------------------------------------------------------------
+    
     function authenticate_user($conn)
     {
         // grab email input
