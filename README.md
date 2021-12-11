@@ -3,6 +3,7 @@
 ## Navigation
  - [Setup](##setup)
  - [Run the WebApp](##run-the-webapp)
+ - [Webpages](##webpages)
  - *No fixed header-linking in README file, please use `Ctrl + F` to search.*
 
 ## Setup
@@ -47,4 +48,34 @@ mysql -u root –p
 
 5. Run each command in the [Chirper Database Setup file](chirper-db-setup.sql), then exit the terminal by typing in `exit`.
 
-6. In a browser, open [http://localhost/chirper/chirper/login.php](http://localhost/chirper/chirper/login.php) to access the application on localhost.
+6. In a browser, open [http://localhost/chirper/chirper/signup.php](http://localhost/chirper/chirper/signup.php) to access the application on localhost.
+
+## Webpages
+
+1. The application starts at the `Signup` page, where new users can create an account.
+
+![page-signup.png](images/page-signup.png)
+
+2. Once the user signs up, they are able to continue to the `Home` page.
+
+![page-signup-complete.png](images/page-signup-complete.png)
+
+3. The user can view their user information in the `Settings` page.
+
+![page-settings.png](images/page-settings.png)
+
+4. Users can change their information by clicking the button at the bottom of the page, and fill out the form.
+
+![page-settings-change-data-form.png](images/page-settings-change-data-form.png)
+
+5. Submitting the form returns the user to the `Settings` page, which displays the updated user information.
+
+![page-settings-after-changing-user-data.png](images/page-settings-after-changing-user-data.png)
+
+6. Going to the Profile page displays the user's profile, which will be empty because the user did not create any posts yet.
+
+![page-profile.png](images/page-profile.png)
+
+7. 
+
+![](images/)

@@ -210,7 +210,7 @@
         }
 
         // Check file size
-        if ($_FILES["userimage"]["size"] > 100000) 
+        if ($_FILES["userimage"]["size"] > 500000) 
         {
             $err_msg .= "Sorry, your file is too large. ";
             $uploadOk = 0;
@@ -232,7 +232,8 @@
         {
             if (move_uploaded_file($_FILES["userimage"]["tmp_name"], $target_file)) 
             {
-                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.\n";
+                // echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.\n";
+                // do nothing instead
             } 
             else 
             {

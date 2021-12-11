@@ -214,7 +214,7 @@
                             die(input_error("Email does not exist in the database; please create a new account. (home)"));
                         }
                         $stmt->close();
-                        $result->close();
+                        //$result->close();
                         $conn->close();
 
 

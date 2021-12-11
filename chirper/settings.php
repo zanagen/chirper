@@ -32,7 +32,7 @@
         {
             display_change_user_data_form();
         }
-        else if (isset($_POST["change_user_data"]) && $_POST["change_user_data"] == "yes")
+        else if (isset($_POST["change"]) && $_POST["Change"] == "Change")
         {
             // if screenname is set
             if (isset($_POST["screenname"]) && $_POST["screenname"] != "")
@@ -135,9 +135,12 @@
             </br>
             Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
             </br>
-            <input type="hidden" name="change_user_data" value="yes">
             <input type="hidden" name="change_data" value="no">
-            <input type="submit" value="Change Data">
+            <input type="submit" name="change" value="Change">
+        </form>
+        <form method="post" action ="settings.php" enctype="multipart/form-data">
+            <input type="hidden" name="change_data" value="no">
+            <input type="submit" name="change" value="Cancel">
         </form>
         _END;
     }
@@ -174,11 +177,11 @@
 
             if ($stmt == FALSE) 
             {
-                die(mysql_error("Failed to add new user to the database; please try again later. (settings)"));
+                die(mysql_error("Failed to update user information in the database; please try again later. (settings)"));
             }
             else
             {
-                echo "Succeeded in changing Screen Name. (settings)";
+                echo "Succeeded in changing user information.";
             }
         }
         else // if email doesn't exist

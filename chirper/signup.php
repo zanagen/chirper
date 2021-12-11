@@ -174,7 +174,7 @@
             </br>
             Screen Name: <input required type="text" name="screenname" maxlength="64">
             </br>
-            Image Icon: <input required type="file" name="userimage" accept="image/*" width="100" height="100">
+            Image Icon: <input required type="file" name="userimage" accept="image/*">
             </br>
             Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
             </br>
@@ -329,7 +329,8 @@
             }
             else
             {
-                echo "Succeeded in adding new user to the database. <a href=home.php>Click here to continue.</a> (signup)";
+                echo "Welcome to Chirper.<br>";
+                echo "<a href=home.php>Click here to continue.</a>";
             }
         }
         
