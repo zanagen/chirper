@@ -144,8 +144,8 @@
     //------------------------------------------------------------------
     function login_html()
     {
-        echo "LOGIN PAGE<br>";
         echo<<<_END
+        <h2>LOGIN PAGE</h2>
         <!-- onsubmit="return validate(this)" - calls JavaScript function -->
         <!-- checks if form's user input is valid or not -->
         <form method="post" action="login.php" onsubmit="return validate(this)" enctype="multipart/form-data">
