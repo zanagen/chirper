@@ -37,7 +37,7 @@
         {
             display_change_user_data_form();
         }
-        else if (isset($_POST["change"]) && $_POST["Change"] == "Change")
+        else if (isset($_POST["change"]) && $_POST["change"] == "Change")
         {
             // if screenname is set
             if (isset($_POST["screenname"]) && $_POST["screenname"] != "")
