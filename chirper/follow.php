@@ -34,11 +34,12 @@
         // if post form was submitted
         if (isset($_POST["following"]))
         {
-            echo "following is set";         //TO DO HERE SPIT OUT YOUR QUERIES
+            get_follows($conn, $email);
+            
         }
         else if (isset($_POST["followers"]))
         {
-            echo "followers is set";         //TO DO HERE SPIT OUT YOUR QUERIES
+            get_followers($conn, $email);
         }
         else if (isset($_POST["search"]))
         {
@@ -71,7 +72,9 @@
     function display_all_users($conn){
         $query = "SELECT * FROM credentials";
         $result = $conn->query($query);
-        if (!$result) die(mysql_error("error - follows")); 
+        if (!$result) {
+            mysql_error("error - follows"); 
+        }
         $rows = $result->num_rows; //returns number of frows.
 
         //make a query that selects all the users, will display only emails with a follow button next to it. 
@@ -107,22 +110,28 @@
 
     function get_follows($conn, $email){
         // get results from searching in the database for entered email
-        $stmt = $conn->prepare("SELECT * FROM credentials WHERE email = ?");
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($stmt == FALSE)
+        $query = "SELECT * FROM credentials WHERE email="."'$email';";
+        $result = $conn->query($query);
+        if (!$result) 
         {
-            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
+            mysql_error("error - getting user follows failed"); 
         }
+        
         else if ($result->num_rows) // if email exists in the database
         {
-            //
+            $rows = $result->num_rows;
+            
+            for ($j=0; $j<$rows; ++$j){
+                $result->data_seek($j);
+                $row = $result->fetch_array(MYSQLI_ASSOC);  //saves the entire row into a variable
+    
+                $row_email = $row['following_user']; //returns user's follows
+                echo 'User: '.$row_email."<br>";
+    
+            }
+            $result->close();
 
         }
-
-
     }
 
     //------------------------------------------------------------------
@@ -133,22 +142,29 @@
     // Returns a list of people that follows the user. 
     //------------------------------------------------------------------
 
-    function get_followers($conn, $email){
+    function get_followers($conn, $following_user){
         // get results from searching in the database for entered email
-        $stmt = $conn->prepare("SELECT * FROM credentials WHERE following_user = ?");
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($stmt == FALSE)
+        $query = "SELECT * FROM credentials WHERE following_user="."'$following_user';";
+        $result = $conn->query($query);
+        if (!$result) 
         {
-            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
+            mysql_error("error - getting user followers failed"); 
         }
+        
         else if ($result->num_rows) // if email exists in the database
         {
-            echo "";
-        }
+            $rows = $result->num_rows;
+            
+            for ($j=0; $j<$rows; ++$j){
+                $result->data_seek($j);
+                $row = $result->fetch_array(MYSQLI_ASSOC);  //saves the entire row into a variable
+    
+                $row_email = $row['email']; //returns user's follows
+                echo 'User: '.$row_email."<br>";
+            }
+            $result->close();
 
+        }
 
 
     }
@@ -164,6 +180,8 @@
         if (!$result) mysql_error("add new follow error."); 
         //$result->close();    // error gets thrown for some reason and I dont understand. I know I am supposed to close connections when I open them. 
     }
+
+    
 
 
 ?>
