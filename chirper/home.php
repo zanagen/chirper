@@ -59,7 +59,7 @@
         // display logout button
         logout_form();
 
-        display_content($email);
+        display_content($email, $conn);
 
         // if post form was submitted
         if (isset($_POST["uploadPost"]))
@@ -90,7 +90,7 @@
         echo "Please <a href='login.php'>click here</a> to log in. (home)";
     }
 
-    function display_content($email)
+    function display_content($email, $conn)
     {
         $main_page = <<<_END
         <h2>Hello World!</h2>    
@@ -130,11 +130,38 @@
                 <span>display posts starting at most recent post by timestamp</span>
         _END;
         $main_page .= display_post_form();
+        $main_page .= display_posts($conn);
         $main_page .=  <<<_END
             </div>
         </div>
         _END;
         echo $main_page;
+    }
+
+    function display_posts($conn)
+    {
+        $all_posts = get_post_data($conn);
+
+
+
+
+
+        $posts = <<<_END
+        <div style="background-color: #ffffff; width:25%; max-height:600px; border-radius: 10px; box-shadow: 5px 5px 10px #787878;">
+            <div class="user" style="background-color:#34553d; border-radius: 10px 10px 0px 0px; margin-bottom: 20px;">
+                <div class="icon_container" style="float: left; width: 50px; height:50px; background-color:#000000; border-radius: 10px; margin: 10px;">Icon</div>
+                <div class="user_info" style="padding: 10px; height: 5%"><b>USER NAME</b></br>00/00/00 00:00AM</div>
+            </div>
+            <div class="content_container" style="margin: auto;">
+                <div class="photo" style="background-color: #787878; width: 90%; height:30%; margin: auto;"></div>
+                <div class="description_container" style="background-color: #f8f8f8; width: 90%; margin: auto;">
+                <div class="description" style="padding: 10px;">test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test </div>
+            </div>
+        </div>
+        </div>
+
+        <div></div>
+        _END;
     }
 
     // display post form

@@ -82,3 +82,5 @@ SELECT email FROM credentials WHERE email = "[email]";
 INSERT INTO credentials VALUES(?, ?, ?, ?, ?, ?, ?, ?);
 UPDATE credentials SET screenname = ?, image_path = ?, bio = ? WHERE email = ?;
 DELETE FROM [tablename] WHERE [columnname] = "";
+
+INSERT INTO post(email, post_image_path, post_description) VALUES("zanagen@yahoo.com", "uploads/cat.png", "A cat");
