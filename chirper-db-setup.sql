@@ -22,19 +22,6 @@ CREATE TABLE credentials(
     unique_id VARCHAR(16) NOT NULL
 );
 
--- create the file_data table
-/*
-CREATE TABLE file_data(
-    email VARCHAR(64) NOT NULL,
-    file_name VARCHAR(64) NOT NULL,
-    content VARCHAR(65365) NOT NULL,
-    CONSTRAINT `fk_email_one`
-        FOREIGN KEY (email) REFERENCES credentials (email)
-        ON DELETE CASCADE
-        ON UPDATE RESTRICT
-);
-*/
-
 -- create the posts table
 CREATE TABLE post(
     email VARCHAR(64) NOT NULL,
