@@ -13,7 +13,7 @@
     _END;
 
     echo<<<_END
-        <body>
+        <body style="background-color: #FFF6F7; font-family: Caveat, cursive; font-size: 20px;">
         <script>
 
             // validate post description
@@ -93,12 +93,14 @@
     function display_content($email, $conn)
     {
         $main_page = <<<_END
-        <h2>Hello World!</h2>    
-        <div style="display: flex; flex-direction: row; justify-content: space-around; border: 5px solid black;">
+           
+        <div style="display: flex; flex-direction: row; justify-content: space-around;">
             
-            <div style="display: flex; flex-basis: 25%; flex-direction: column; border: 5px solid blue;">
+            <div style="display: flex; flex-basis: 20%; flex-direction: column; border: 3px solid #5D576B; border-radius: 10px; background-color: #FBF8CC">
+                <div style ="margin: 10px;">
                 <h2>Following</h2>
-                <span>display logged in user's followers / other users the current user is following</span>
+
+                <span>Display your followers and other users you're following!</span>
                 
                 <div style="display: flex; flex-direction: column;">
 
@@ -108,8 +110,8 @@
                         <input type="submit" name="search" value="search">
                     </form>
 
-                    
                 </div>
+                    
                 <form method="post" action="follow.php" enctype="multipart/form-data">
                         <input type="submit" name="search" value="browse users">
                 </form>
@@ -123,9 +125,9 @@
                         <input type="submit" name="following" value="Following">
                     </form>
                 </div>
-                
+                </div>
             </div>
-            <div style="display: flex; flex-basis: 75%; flex-direction: column; border: 5px solid green;">
+            <div style="display: flex; flex-basis: 75%; flex-direction: column;">
                 <h2>Posts</h2>
                 <span>display posts starting at most recent post by timestamp</span>
         _END;

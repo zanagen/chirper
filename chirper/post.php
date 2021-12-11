@@ -82,10 +82,23 @@ _END;
 
 function addPost($connection){
 
-  
-
     if (isset($_POST["upload"])) { 
-        uploadImage();
+        if (file_exists($_FILES["userimage"]["tmp_name"])) {
+            $valid_image = uploadImage();
+
+            // if validating and uploading image was successful
+            if (strcmp($valid_image, "") == 0) {
+                if(isset($_POST["description"])){
+                    $description = sanitize($connection, "description");
+                    $valid_description = validate_text($description);
+                    if (strcmp($valid_description, "") == 0) {
+                        //insert_to_credentials_table($conn, $email, $hash, $salt_a, $salt_b, $screenname, $_FILES["userimage"]["name"], $bio);
+                        
+                    }
+
+                }
+            }
+        }
     }
 
 }
@@ -94,6 +107,10 @@ postForm();
 
 
 //What needs to be done:
+
+//User types into post
+//Post is checked for validation and sanitation 
+//Post shows up on page
 
 //Validate input into the post form
 //Have post function use user data (icon + name), timestamp, picture, description (256 characters)

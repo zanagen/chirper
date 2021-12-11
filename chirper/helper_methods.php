@@ -19,11 +19,12 @@
     function top_bar()
     {
         echo<<<_END
-        <div className="topbar" style="font-weight: bold; font-size: 30px; background-color:#c5edeb; padding-bottom:5px; margin-bottom:5px; border:2px solid blue; position:static;">
-            <a href='home.php'>Chirper</a>
-            <div style="float:right">
-                <a href='settings.php' style="margin:20px;">Settings</a>
-                <a href='profile.php'>Profile</a>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Caveat|Courgette">
+        <div className="topbar" style="float: left; width:100vw; font-weight: bold; font-size: 30px; background-color:#a2aff1; margin-bottom:20px; font-family:Courgette, cursive; border-radius: 100px 0px 0px 100px; box-shadow: 5px 5px #392F5A;">
+            <a href='home.php' style="font-size: 60px; text-decoration: none; color:#392f5a; margin:10px; padding: 5px;">Chirper</a>
+            <div style="float:right; padding-top: 20px; padding-right: 10px">
+                <a href='settings.php' style="text-decoration: none; color:#392F5A; margin:20px;">Settings</a>
+                <a href='profile.php' style="text-decoration: none; color:#392F5A; padding: 10px;">Profile</a>
             </div>
         </div>
         _END;
@@ -86,53 +87,6 @@
         $conn->close();
     }
 
-    //---------------------------------
-    // Posts Data
-    // Takes in connection
-    // Queries post table
-    // Returns all posts
-    //---------------------------------
-
-    // function get_post_data($conn)
-    // {
-    //     // get results from searching in the database for entered email
-    //     $stmt = $conn->prepare("SELECT * FROM post");
-    //     $stmt->execute();
-    //     $result = $stmt->get_result();
-    //     $rows = $result->num_rows;
-
-    //     // if failed to connect to the database
-    //     if ($stmt == FALSE)
-    //     {
-    //         die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
-    //     }
-    //     else if ($rows) // if 1+ posts exists in the database
-    //     {
-    //         $all_posts = array();
-
-    //         // grab each post
-    //         for ($row_num = 0; $row_num < $rows; $row_num++)
-    //         {
-    //             // fetch 1 row / record of data from the table
-    //             $result->data_seek($row_num);
-    //             $row = $result->fetch_array(MYSQLI_ASSOC);
-
-    //             // add the row to the 2d array
-    //             array_push($all_posts, $row);
-    //         }
-
-    //         // return 2D array
-    //         return $all_posts;
-    //     }
-    //     else // if email doesn't exist
-    //     {
-    //         die(input_error("Email does not exist in the database; please create a new account. (helper)"));
-    //     }
-    //     $stmt->close();
-    //     $result->close();
-    //     $conn->close();
-    // }
-
     //------------------------------------------------------------------
     // Sanitizing
     //------------------------------------------------------------------
@@ -149,18 +103,11 @@
         $sanitized = htmlentities($sanitized);
         return $sanitized;
     }
-
-     //---------------------------------
-    // Sanitize's variable and its contents
-    //---------------------------------
-    function get_post($conn, $var)
-    {
-        return $conn->real_escape_string($_POST[$var]);
-    }
     
     //------------------------------------------------------------------
     // Validation
     //------------------------------------------------------------------
+    
 
     //---------------------------------
     // Validate password
@@ -279,8 +226,7 @@
         {
             if (move_uploaded_file($_FILES["userimage"]["tmp_name"], $target_file)) 
             {
-                // echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.\n";
-                // do nothing instead
+                echo "The file ". htmlspecialchars( basename( $_FILES["userimage"]["name"])). " has been uploaded.\n";
             } 
             else 
             {
@@ -339,12 +285,6 @@
             return "";
         }
     }
-
-    
-    
-
-
-
     
     //------------------------------------------------------------------
     // Errors
