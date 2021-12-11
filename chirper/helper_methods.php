@@ -93,45 +93,45 @@
     // Returns all posts
     //---------------------------------
 
-    function get_post_data($conn)
-    {
-        // get results from searching in the database for entered email
-        $stmt = $conn->prepare("SELECT * FROM post");
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $rows = $result->num_rows;
+    // function get_post_data($conn)
+    // {
+    //     // get results from searching in the database for entered email
+    //     $stmt = $conn->prepare("SELECT * FROM post");
+    //     $stmt->execute();
+    //     $result = $stmt->get_result();
+    //     $rows = $result->num_rows;
 
-        // if failed to connect to the database
-        if ($stmt == FALSE)
-        {
-            die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
-        }
-        else if ($rows) // if 1+ posts exists in the database
-        {
-            $all_posts = array();
+    //     // if failed to connect to the database
+    //     if ($stmt == FALSE)
+    //     {
+    //         die(mysql_error("Couldn't connect to the database; please try again later. (helper)"));
+    //     }
+    //     else if ($rows) // if 1+ posts exists in the database
+    //     {
+    //         $all_posts = array();
 
-            // grab each post
-            for ($row_num = 0; $row_num < $rows; $row_num++)
-            {
-                // fetch 1 row / record of data from the table
-                $result->data_seek($row_num);
-                $row = $result->fetch_array(MYSQLI_ASSOC);
+    //         // grab each post
+    //         for ($row_num = 0; $row_num < $rows; $row_num++)
+    //         {
+    //             // fetch 1 row / record of data from the table
+    //             $result->data_seek($row_num);
+    //             $row = $result->fetch_array(MYSQLI_ASSOC);
 
-                // add the row to the 2d array
-                array_push($all_posts, $row);
-            }
+    //             // add the row to the 2d array
+    //             array_push($all_posts, $row);
+    //         }
 
-            // return 2D array
-            return $all_posts;
-        }
-        else // if email doesn't exist
-        {
-            die(input_error("Email does not exist in the database; please create a new account. (helper)"));
-        }
-        $stmt->close();
-        $result->close();
-        $conn->close();
-    }
+    //         // return 2D array
+    //         return $all_posts;
+    //     }
+    //     else // if email doesn't exist
+    //     {
+    //         die(input_error("Email does not exist in the database; please create a new account. (helper)"));
+    //     }
+    //     $stmt->close();
+    //     $result->close();
+    //     $conn->close();
+    // }
 
     //------------------------------------------------------------------
     // Sanitizing

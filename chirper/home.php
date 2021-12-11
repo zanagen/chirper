@@ -140,11 +140,7 @@
 
     function display_posts($conn)
     {
-        $all_posts = get_post_data($conn);
-
-
-
-
+        // $all_posts = get_post_data($conn);
 
         $posts = <<<_END
         <div style="background-color: #ffffff; width:25%; max-height:600px; border-radius: 10px; box-shadow: 5px 5px 10px #787878;">
