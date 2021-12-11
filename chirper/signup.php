@@ -18,7 +18,7 @@
     //---------------------------------
 
     echo<<<_END
-        <body>
+        <body style="display: flex;">
             <script>
 
                 // validate email and password
@@ -164,25 +164,27 @@
     {
         echo "SIGNUP PAGE<br>";
         echo<<<_END
-        <!-- onsubmit="return validate(this)" - calls JavaScript function -->
-        <!-- checks if form's user input is valid or not -->
-        <form method="post" action="signup.php" onsubmit="return validate(this)" enctype="multipart/form-data">
-            <input type="hidden" name="signup" value="signup">    
-            Email: <input required type="email" name="email" maxlength="64">
-            </br>
-            Password: <input required type="password" name="password" maxlength="64">
-            </br>
-            Screen Name: <input required type="text" name="screenname" maxlength="64">
-            </br>
-            Image Icon: <input required type="file" name="userimage" accept="image/*">
-            </br>
-            Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
-            </br>
-            <input type="submit" value="Submit">
-        </form>
-        <form method="post" action="login.php" enctype="multipart/form-data">
-            <input type="submit" value="Click Here to Return to the Log In Page">
-        </form>
+        <div style="flex-direction: column; flex-wrap: wrap; justify-content: flex-end">
+            <!-- onsubmit="return validate(this)" - calls JavaScript function -->
+            <!-- checks if form's user input is valid or not -->
+            <form method="post" action="signup.php" onsubmit="return validate(this)" enctype="multipart/form-data">
+                <input type="hidden" name="signup" value="signup">    
+                Email: <input required type="email" name="email" maxlength="64">
+                </br>
+                Password: <input required type="password" name="password" maxlength="64">
+                </br>
+                Screen Name: <input required type="text" name="screenname" maxlength="64">
+                </br>
+                Image Icon: <input required type="file" name="userimage" accept="image/*">
+                </br>
+                Bio: <input required type="text" name="bio" maxlength="128" value="I am new">
+                </br>
+                <input type="submit" value="Submit">
+            </form>
+            <form method="post" action="login.php" enctype="multipart/form-data">
+                <input type="submit" value="Click Here to Return to the Log In Page">
+            </form>
+        </div>
         _END;
     }
 

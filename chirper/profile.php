@@ -28,6 +28,7 @@
 
         // display user data
         echo<<<_END
+        <body style="display: flex; flex-direction: column;">
             <div style="display: flex; flex-wrap: nowrap;">
                 <div style="padding-right: 10px;">
                     <img src="$image_path" alt="$screenname profile pic" width="100" height="100">
@@ -39,6 +40,7 @@
                     <span>Bio: $bio</span>
                 </div>
             </div>
+            </body>
         _END;
     }
     else // session isn't fresh, prompt user to login again

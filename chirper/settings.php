@@ -111,7 +111,7 @@
     function display_user_data($email, $screenname, $image_path, $bio)
     {
         echo<<<_END
-            <div style="display: flex; flex-direction: column;">
+            <body style="display: flex; flex-direction: column;">
                 <span><b>Email: </b>$email</span>
                 <span><b>Screen Name: </b>$screenname</span>
                 <div style="display: flex; flex-wrap: nowrap; align-items: center;">
