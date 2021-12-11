@@ -18,7 +18,7 @@
     //---------------------------------
 
     echo<<<_END
-        <body style="display: flex;">
+        <body style="display: block;">
             <script>
 
                 // validate email and password
@@ -171,9 +171,8 @@
 
     function signup_html()
     {
-        echo "SIGNUP PAGE<br>";
         echo<<<_END
-        <div style="flex-direction: column; flex-wrap: wrap; justify-content: flex-end">
+        <h2>SIGNUP PAGE</h2>
             <!-- onsubmit="return validate(this)" - calls JavaScript function -->
             <!-- checks if form's user input is valid or not -->
             <form method="post" action="signup.php" onsubmit="return validate(this)" enctype="multipart/form-data">
@@ -193,7 +192,6 @@
             <form method="post" action="login.php" enctype="multipart/form-data">
                 <input type="submit" value="Click Here to Return to the Log In Page">
             </form>
-        </div>
         _END;
     }
 
