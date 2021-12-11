@@ -12,6 +12,10 @@
     <head><title>Chirper Home</title></head>
     _END;
 
+
+    //------------------------------------------------------------------
+    // Validation
+    //------------------------------------------------------------------
     echo<<<_END
         <body style="background-color: #FFF6F7; font-family: Caveat, cursive; font-size: 20px;">
         <script>
@@ -67,28 +71,15 @@
             push_post_to_database($email, $conn);
         }
 
-        // OLD CODE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-        /*
-        // display content data preview or full display (preview set to default)
-        display_full_content_data_html();
-        
-        // display form to insert user data
-        display_form();
-        
-        // insert data if user submitted data to add to the database
-        if (isset($_POST["insert"]))
-        {
-            insert_data($conn, $email);
-        }
-
-        // display user data
-        display_data($conn, $email);
-        */
     }
     else // session isn't fresh, prompt user to login again
     {
         echo "Please <a href='login.php'>click here</a> to log in. (home)";
     }
+
+    //------------------------------------------------------------------
+    // Displays the conetnt meant to be on the homepage
+    //------------------------------------------------------------------
 
     function display_content($email, $conn)
     {
@@ -98,9 +89,8 @@
             
             <div style="display: flex; flex-basis: 20%; flex-direction: column; border: 3px solid #5D576B; border-radius: 10px; background-color: #FBF8CC">
                 <div style ="margin: 10px;">
-                <h2>Following</h2>
-
-                <span>Display your followers and other users you're following!</span>
+                <h2 style="margin:0;">Following</h2>
+                <p style="margin:0;padding-bottom: 10px;">Display your followers and other users you're following!</p>
                 
                 <div style="display: flex; flex-direction: column;">
 
@@ -129,7 +119,7 @@
             </div>
             <div style="display: flex; flex-basis: 75%; flex-direction: column;">
                 <h2>Posts</h2>
-                <span>display posts starting at most recent post by timestamp</span>
+                <span style="margin: auto">See posts starting with the most recent!</span>
         _END;
         $main_page .= display_post_form();
         $main_page .= display_posts($conn);
@@ -139,6 +129,10 @@
         _END;
         echo $main_page;
     }
+
+    //------------------------------------------------------------------
+    // Function made to display a singular post
+    //------------------------------------------------------------------
 
     function display_posts($conn)
     {
@@ -162,22 +156,28 @@
         _END;
     }
 
-    // display post form
+    //------------------------------------------------------------------
+    // Function made to display the form to create a post
+    //------------------------------------------------------------------
     function display_post_form()
     {
         return <<<_END
-        <div style="border: 5px solid black;">
-            <form method="post" action="home.php" onsubmit="return validatePost(this)" enctype="multipart/form-data">
-                <b>Image Upload</b> <input required type="file" name="userimage" accept="image/*">
-                </br>
-                <b>Description:</b> <input required type="text" name="description">
-                </br>
+        <div style="border: 3px solid #5D576B; border-radius: 10px; background-color: #FBF8CC">
+            <form method="post" action="home.php" onsubmit="return validatePost(this)" enctype="multipart/form-data"><pre style="font-family: Caveat, cursive;">
+                <b>Image Upload: </b> <input required type="file" name="userimage" accept="image/*">
+                
+                <b>Description: </b> <input required type="text" name="description">
                 <input type="hidden" name = "uploadPost" value= "upload">
                 <input type="submit" value="submit">
+                </pre>
             </form>
         </div>
         _END;
     }
+
+    //------------------------------------------------------------------
+    // Function to push the post data onto the DB
+    //------------------------------------------------------------------
 
     function push_post_to_database($email, $conn)
     {
@@ -249,11 +249,14 @@
         }
     }
 
-
-
+    //-----------------------------------------------------------------------------------------------------
     // HELPER METHODS
+    //-----------------------------------------------------------------------------------------------------
 
-    // destroy session data
+    //------------------------------------------------------------------
+    // Destroys session data
+    //------------------------------------------------------------------
+
     function destroy_session_data()
     {
         $_SESSION = array();
@@ -261,9 +264,9 @@
         session_destroy();
     }
 
-
-
-    // time
+    //------------------------------------------------------------------
+    //Creates a timestamp in the correct format to be pushed to the db
+    //------------------------------------------------------------------
     function longdate($text, $timestamp)
     {
         return $text . date("l F jS Y", $timestamp) . "<br>";

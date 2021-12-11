@@ -28,7 +28,7 @@
 
         // display user data
         echo<<<_END
-        <body style="display: flex; flex-direction: column;">
+        <body style="display: flex; flex-direction: column; background-color: #FFF6F7; font-family: Caveat, cursive; font-size: 20px;">
             <div style="display: flex; flex-wrap: nowrap;">
                 <div style="padding-right: 10px;">
                     <img src="$image_path" alt="$screenname profile pic" width="100" height="100">
